@@ -5,7 +5,7 @@ import { ctaHref } from '../../lib/whatsapp'
 const tbd = (v: string) => v || 'A definir'
 export default function Footer() {
   return (
-    <footer id="contato" className="border-t border-gold/20 bg-navy py-16 text-white/80">
+    <footer id="contato" className="relative -mt-10 rounded-t-[2.5rem] border-t border-gold/20 bg-navy py-16 md:-mt-14 md:rounded-t-[4rem] text-white/80">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-3">
         <div><img src={logo} alt="Poltroconfort" className="h-16 w-auto" /><p className="mt-4 max-w-xs text-sm">{brand.about}</p></div>
         <nav aria-label="Rodapé" className="flex flex-col gap-2 text-sm">{nav.map(n => <a key={n.href} href={n.href} className="hover:text-gold">{n.label}</a>)}</nav>

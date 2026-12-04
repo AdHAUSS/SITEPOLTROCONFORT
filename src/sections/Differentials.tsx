@@ -8,8 +8,8 @@ export default function Differentials() {
   return (
     <Section id="diferenciais" tone="navy">
       <H2 dark>Diferenciais Poltroconfort</H2>
-      <ul className="mt-14 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map(({ i: I, t }) => <li key={t} className="flex items-center gap-4 bg-navy p-7"><I className="shrink-0 text-gold" size={26} strokeWidth={1.5} /><span className="text-lg">{t}</span></li>)}
+      <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ i: I, t }, n) => <li key={t} data-reveal={n * 80} className="group flex items-center gap-4 rounded-2xl border border-white/10 p-7 hover:bg-ink/50"><I className="shrink-0 text-gold transition-transform duration-300 group-hover:scale-110" size={26} strokeWidth={1.5} /><span className="text-lg">{t}</span></li>)}
       </ul>
     </Section>
   )

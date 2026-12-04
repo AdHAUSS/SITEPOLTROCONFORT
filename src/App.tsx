@@ -1,3 +1,7 @@
+import { useEffect } from 'react'
+import { useReveal } from './lib/useReveal'
+import { useRoute } from './lib/useRoute'
+import { products } from './data/products'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import Hero from './sections/Hero'
@@ -9,6 +13,11 @@ import Spotlight from './sections/Spotlight'
 import Reviews from './sections/Reviews'
 import Faq from './sections/Faq'
 import FinalCta from './sections/FinalCta'
+import ModelPage from './pages/ModelPage'
+const HOME_TITLE = document.title
 export default function App() {
-  return (<><Header /><main><Hero /><About /><Catalog /><HowItWorks /><Differentials /><Spotlight /><Reviews /><Faq /><FinalCta /></main><Footer /></>)
+  const slug = useRoute()
+  useReveal(slug)
+  useEffect(() => { const p = products.find(x => x.slug === slug); document.title = p ? `${p.name} | Poltroconfort` : HOME_TITLE }, [slug])
+  return (<><Header /><main>{slug ? <ModelPage key={slug} slug={slug} /> : <><Hero /><About /><Catalog /><HowItWorks /><Differentials /><Spotlight /><Reviews /><Faq /><FinalCta /></>}</main><Footer /></>)
 }

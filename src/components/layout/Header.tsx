@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import logo from '../../assets/logo.png'
 import { nav } from '../../config/brand'
@@ -6,10 +6,12 @@ import { ctaHref } from '../../lib/whatsapp'
 import Button from '../ui/Button'
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => { const f = () => setScrolled(scrollY > 40); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [])
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-navy/95 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
-        <a href="#inicio" aria-label="Poltroconfort, início"><img src={logo} alt="Poltroconfort" className="h-14 w-auto" /></a>
+      <div className={`mx-auto flex ${scrolled ? 'h-16' : 'h-20'} transition-[height] duration-300 max-w-6xl items-center justify-between px-5`}>
+        <a href="#inicio" aria-label="Poltroconfort, início"><img src={logo} alt="Poltroconfort" className={`${scrolled ? 'h-11' : 'h-14'} w-auto transition-all duration-300`} /></a>
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
           {nav.map(n => <a key={n.href} href={n.href} className="text-sm text-white/80 transition-colors hover:text-gold">{n.label}</a>)}
           <Button href={ctaHref()}>Simular Locação</Button>

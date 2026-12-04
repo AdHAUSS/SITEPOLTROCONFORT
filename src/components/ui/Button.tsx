@@ -5,5 +5,5 @@ const styles = {
   dark: 'border border-navy/30 text-navy hover:border-navy hover:bg-navy hover:text-white',
 }
 export default function Button({ href, variant = 'gold', children }: { href: string; variant?: keyof typeof styles; children: ReactNode }) {
-  return <a href={href} className={`inline-flex items-center justify-center px-6 py-3 text-sm font-semibold tracking-wide transition-colors rounded-sm ${styles[variant]}`}>{children}</a>
+  return <a href={href} className={`inline-flex items-center justify-center px-7 py-3 text-sm font-semibold tracking-wide transition duration-300 hover:-translate-y-0.5 rounded-full ${styles[variant]}`}>{children}</a>
 }
