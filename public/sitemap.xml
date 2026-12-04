@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ATENÇÃO: as URLs /simular e /poltronas/<slug> são as URLs reais planejadas
+     (fase 2, migração de rotas). Hoje o site ainda usa rotas por hash, então
+     essas URLs só passam a resolver depois da migração + 404.html no GitHub Pages.
+     Não considerar o sitemap final até lá. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://poltroconfort.com.br/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://poltroconfort.com.br/simular</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://poltroconfort.com.br/poltronas/compacto</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://poltroconfort.com.br/poltronas/medio</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://poltroconfort.com.br/poltronas/grande</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://poltroconfort.com.br/poltronas/extra-grande</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>

@@ -1,7 +1,12 @@
-Para trocar uma foto, sobrescreva o arquivo mantendo o nome (.webp; outro formato exige ajustar src/config/images.ts).
+Para trocar uma foto, sobrescreva o arquivo mantendo o nome (.jpg/.webp; outro formato exige ajustar src/config/images.ts).
 hero.webp           1200x1500 (4:5)  banner principal (moldura em arco)
 sobre.webp          1200x900  (4:3)  seção institucional
 ambiente.webp       1400x1000 (7:5)  seção "Seu conforto merece atenção"
-modelo-a.webp ... modelo-c-4.webp  900x675 (4:3)  galeria de cada modelo: modelo-x.webp (capa, também no card), -2, -3, -4
-Fotografia cheia: em src/config/images.ts troque fit para 'cover'. Recorte sem fundo: 'contain'.
-Novo modelo: linha em src/config/images.ts (products), item em src/data/products.ts e preços em src/config/commercial.ts.
+compacto.jpg        foto real do modelo Compacto — arquivo real: "WhatsApp Image 2026-12-04 at 16.53.44 (1).jpeg"
+medio.jpg           foto real do modelo Médio — arquivo real: "WhatsApp Image 2026-12-04 at 16.53.42 (1).jpeg"
+grande.jpg          foto real do modelo Grande — arquivo real: "WhatsApp Image 2026-12-04 at 16.53.42.jpeg"
+extra-grande.jpg    foto real do modelo Extra Grande — arquivo real: "WhatsApp Image 2026-12-04 at 16.53.43.jpeg"
+As fotos foram subidas com os nomes originais do WhatsApp (ver src/config/images.ts).
+As antigas modelo-a/b/c.webp continuam na pasta, sem uso no catálogo novo.
+Fotografia cheia: em src/config/images.ts o productFit está como 'cover'.
+Para adicionar mais fotos a um modelo, envie os arquivos e amplie a lista em src/config/images.ts.
