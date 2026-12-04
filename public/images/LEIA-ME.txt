@@ -1,0 +1,6 @@
+Para trocar uma foto, sobrescreva o arquivo mantendo o nome (formato .webp, .jpg ou .png: se mudar a extensão, ajuste src/config/images.ts).
+hero.webp      1200x1500 (4:5)  banner principal
+sobre.webp     1200x900  (4:3)  seção institucional
+ambiente.webp  1400x1000 (7:5)  seção "Seu conforto merece atenção"
+modelo-*.webp  900x675   (4:3)  cards do catálogo
+Fotos de ambiente (fotografia cheia): em src/config/images.ts troque fit para 'cover'. Recortes sem fundo: 'contain'.
