@@ -1,7 +1,17 @@
-import { MessageCircle, Instagram } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import logo from '../../assets/logo.png'
 import { brand, nav } from '../../config/brand'
 import { ctaHref } from '../../lib/whatsapp'
+// Ícone do Instagram em SVG inline: o lucide-react instalado não exporta
+// mais o ícone de marca "Instagram" (removido nas versões recentes), e o
+// build quebrava com TS2305. Este SVG segue o traço do lucide (stroke 1.5).
+const InstagramIcon = ({ size = 28, className = '' }: { size?: number; className?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+)
 export default function Footer() {
   return (
     <footer id="contato" className="grain-light scroll-mt-[4.5rem] rounded-t-[2.5rem] border-t border-gold/20 bg-navy py-12 text-white/80 md:rounded-t-[4rem] md:py-16">
@@ -15,7 +25,7 @@ export default function Footer() {
             <span><strong className="block text-white">Fale conosco no WhatsApp</strong><span className="block text-sm text-white/70">Clique para abrir a conversa</span></span>
           </a>
           <a href={brand.instagramUrl || '#contato'} aria-label="Siga-nos no Instagram: arroba poltroconfort_ofc" className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 transition hover:border-gold hover:bg-white/10">
-            <Instagram size={28} className="shrink-0 text-gold" />
+            <InstagramIcon size={28} className="shrink-0 text-gold" />
             <span><strong className="block text-white">Siga-nos no Instagram</strong><span className="block text-sm text-white/70">@poltroconfort_ofc</span></span>
           </a>
         </div>
