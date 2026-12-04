@@ -17,10 +17,10 @@ export default function ModelPage({ slug }: { slug: string }) {
         <a href="#poltronas" className="inline-flex items-center gap-2 text-sm text-ink hover:text-navy"><ArrowLeft size={16} />Todas as poltronas</a>
         <div className="mt-8 grid gap-12 lg:grid-cols-2">
           <div data-reveal data-from="left">
-            <div className="aspect-[4/3] overflow-hidden rounded-[2rem] bg-white/70"><img src={p.gallery[active]} alt={`${p.name}, foto ${active + 1}`} className={`h-full w-full ${img}`} /></div>
+            <div className="aspect-[3/4] overflow-hidden rounded-[2rem] bg-white/70"><img src={p.gallery[active]} alt={`${p.name}, foto ${active + 1}`} className={`h-full w-full ${img}`} /></div>
             {p.gallery.length > 1 && (
               <div className="mt-4 grid grid-cols-4 gap-3">
-                {p.gallery.map((g, i) => <button key={g} type="button" onClick={() => setActive(i)} aria-label={`Ver foto ${i + 1}`} aria-pressed={i === active} className={`aspect-[4/3] overflow-hidden rounded-2xl bg-white/70 ring-2 ${i === active ? 'ring-gold' : 'ring-transparent hover:ring-gold/60'}`}><img src={g} alt="" loading="lazy" className={`h-full w-full ${img.replace('p-6', 'p-2')}`} /></button>)}
+                {p.gallery.map((g, i) => <button key={g} type="button" onClick={() => setActive(i)} aria-label={`Ver foto ${i + 1}`} aria-pressed={i === active} className={`aspect-[3/4] overflow-hidden rounded-2xl bg-white/70 ring-2 ${i === active ? 'ring-gold' : 'ring-transparent hover:ring-gold/60'}`}><img src={g} alt="" loading="lazy" className={`h-full w-full ${img.replace('p-6', 'p-2')}`} /></button>)}
               </div>
             )}
           </div>
