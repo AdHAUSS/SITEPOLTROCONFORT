@@ -14,11 +14,12 @@ import Reviews from './sections/Reviews'
 import Faq from './sections/Faq'
 import FinalCta from './sections/FinalCta'
 import ModelPage from './pages/ModelPage'
+import SimulatorPage from './pages/SimulatorPage'
 const HOME_TITLE = document.title
 export default function App() {
-  const slug = useRoute()
-  useReveal(slug)
+  const { key, page, slug } = useRoute()
+  useReveal(key)
   useParallax()
-  useEffect(() => { const p = products.find(x => x.slug === slug); document.title = p ? `${p.name} | Poltroconfort` : HOME_TITLE }, [slug])
-  return (<><Header /><main>{slug ? <ModelPage key={slug} slug={slug} /> : <><Hero /><About /><Catalog /><HowItWorks /><Differentials /><Spotlight /><Reviews /><Faq /><FinalCta /></>}</main><Footer /></>)
+  useEffect(() => { const p = products.find(x => x.slug === slug); document.title = page === 'simulator' ? 'Simular locação | Poltroconfort' : p ? `${p.name} | Poltroconfort` : HOME_TITLE }, [slug, page])
+  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : <><Hero /><About /><Catalog /><HowItWorks /><Differentials /><Spotlight /><Reviews /><Faq /><FinalCta /></>}</main><Footer /></>)
 }

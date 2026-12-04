@@ -15,7 +15,7 @@ export function estimateDistanceKm(digits: string): number | null {
 export function buildQuote(i: { slug: string; start: Date | null; end: Date | null; cep: string; method: Method; installments: number }) {
   const days = i.start && i.end ? countDays(i.start, i.end) : null
   const daily = c.dailyRate[i.slug] ?? 0
-  const rental = days ? r2(days * daily) : null
+  const rental = days && i.slug in c.dailyRate ? r2(days * daily) : null
   const digits = i.cep.replace(/\D/g, '')
   const km = estimateDistanceKm(digits)
   const outOfArea = digits.length === 8 && km === null

@@ -1,7 +1,7 @@
 import { Truck, Sparkles, ClipboardCheck } from 'lucide-react'
 import { images } from '../config/images'
 import Button from '../components/ui/Button'
-import { ctaHref } from '../lib/whatsapp'
+import { routes } from '../config/routes'
 const trust = [{ i: Truck, t: 'Entrega e instalação' }, { i: Sparkles, t: 'Poltronas higienizadas' }, { i: ClipboardCheck, t: 'Orientação de utilização' }]
 const d = (ms: number) => ({ animationDelay: `${ms}ms` })
 export default function Hero() {
@@ -12,7 +12,7 @@ export default function Hero() {
         <div>
           <h1 className="hero-in font-display text-4xl leading-[1.1] md:text-6xl">Mais conforto e praticidade durante sua recuperação.</h1>
           <p className="hero-in mt-6 max-w-xl text-lg text-white/80" style={d(150)}>Locação de poltronas pós-cirúrgicas com sistema LIFT, entrega, instalação e orientação de uso em São Paulo e região.</p>
-          <div className="hero-in mt-9 flex flex-wrap gap-4" style={d(300)}><Button href={ctaHref()}>Simular Minha Locação</Button><Button href="#poltronas" variant="light">Conhecer as Poltronas</Button></div>
+          <div className="hero-in mt-9 flex flex-wrap gap-4" style={d(300)}><Button href={routes.simulator}>Simular Minha Locação</Button><Button href="#poltronas" variant="light">Conhecer as Poltronas</Button></div>
           <ul className="hero-in mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/80" style={d(450)}>{trust.map(({ i: I, t }) => <li key={t} className="flex items-center gap-2"><I size={18} className="text-gold" />{t}</li>)}</ul>
         </div>
         <figure className="hero-in mx-auto w-full max-w-md" style={d(250)}>

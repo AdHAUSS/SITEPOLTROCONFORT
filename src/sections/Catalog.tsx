@@ -4,7 +4,7 @@ import Button from '../components/ui/Button'
 import Photo from '../components/ui/Photo'
 import { products } from '../data/products'
 import { images } from '../config/images'
-import { ctaHref } from '../lib/whatsapp'
+import { routes } from '../config/routes'
 export default function Catalog() {
   const fit = images.productFit === 'cover' ? 'object-cover' : 'object-contain p-6'
   return (
@@ -18,7 +18,7 @@ export default function Catalog() {
               <h3 className="font-display text-2xl">{p.name}{p.provisional && <span className="ml-2 align-middle font-sans text-xs text-sky">modelo ilustrativo</span>}</h3>
               <p className="mt-2 text-sm text-navy/70">{p.description}</p>
               <ul className="mt-4 space-y-2 text-sm">{p.features.map((f, k) => <li key={k} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-gold" />{f}</li>)}</ul>
-              <div className="mt-auto flex flex-wrap gap-3 pt-6"><Button href={`#/poltronas/${p.slug}`} variant="dark">Conhecer Modelo</Button><Button href={ctaHref(`Olá! Quero simular a locação do ${p.name}.`)}>Simular Locação</Button></div>
+              <div className="mt-auto flex flex-wrap gap-3 pt-6"><Button href={routes.model(p.slug)} variant="dark">Conhecer Modelo</Button><Button href={routes.reserve(p.slug)}>Simular Locação</Button></div>
             </div>
           </article></div>
         ))}
