@@ -4,6 +4,7 @@ import { useRoute } from './lib/useRoute'
 import { products } from './data/products'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
+import FloatingWhatsApp from './components/layout/FloatingWhatsApp'
 import Hero from './sections/Hero'
 import About from './sections/About'
 import Catalog from './sections/Catalog'
@@ -21,5 +22,5 @@ export default function App() {
   useReveal(key)
   useParallax()
   useEffect(() => { const p = products.find(x => x.slug === slug); document.title = page === 'simulator' ? 'Simular locação | Poltroconfort' : p ? `${p.name} | Poltroconfort` : HOME_TITLE }, [slug, page])
-  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : <><Hero /><About /><Catalog /><HowItWorks /><Differentials /><Spotlight /><Reviews /><Faq /><FinalCta /></>}</main><Footer /></>)
+  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : <><Hero /><About /><Catalog /><HowItWorks /><Differentials /><Spotlight /><Reviews /><Faq /><FinalCta /></>}</main><Footer /><FloatingWhatsApp /></>)
 }

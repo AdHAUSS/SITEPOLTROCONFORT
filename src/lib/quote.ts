@@ -1,10 +1,13 @@
-import { commercial as c } from '../config/commercial'
+import { commercial as c, MIN_RENTAL_DAYS } from '../config/commercial'
 export type Method = 'pix' | 'debit' | 'credit'
 const r2 = (v: number) => Math.round(v * 100) / 100
 export const brl = (v: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: c.currency }).format(v)
 export const fmtDate = (d: Date) => d.toLocaleDateString('pt-BR')
 export const fmtCep = (v: string) => { const d = v.replace(/\D/g, '').slice(0, 8); return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d }
-export const countDays = (s: Date, e: Date) => Math.round((e.getTime() - s.getTime()) / 86400000) + (c.rental.inclusiveEnd ? 1 : 0)
+// Contagem de dias por UTC (ano/mês/dia, sem hora): não erra 1 dia na virada
+// de horário de verão nem em datas passadas. Início e término contam como diárias.
+export const countDays = (s: Date, e: Date) => Math.round((Date.UTC(e.getFullYear(), e.getMonth(), e.getDate()) - Date.UTC(s.getFullYear(), s.getMonth(), s.getDate())) / 86400000) + (c.rental.inclusiveEnd ? 1 : 0)
+export const belowMinimumDays = (days: number | null) => days !== null && days < MIN_RENTAL_DAYS
 // PLACEHOLDER: distância fictícia a partir do prefixo do CEP (Grande SP = 01000 a 09999).
 // Ponto de integração: trocar por geolocalização real do CEP (distância ao centro de SP).
 export function estimateDistanceKm(digits: string): number | null {
@@ -15,7 +18,9 @@ export function estimateDistanceKm(digits: string): number | null {
 export function buildQuote(i: { slug: string; start: Date | null; end: Date | null; cep: string; method: Method; installments: number }) {
   const days = i.start && i.end ? countDays(i.start, i.end) : null
   const daily = c.dailyRate[i.slug] ?? 0
-  const rental = days && i.slug in c.dailyRate ? r2(days * daily) : null
+  const belowMinimum = belowMinimumDays(days)
+  // Período abaixo da locação mínima (5 dias): não há total válido.
+  const rental = days && !belowMinimum && i.slug in c.dailyRate ? r2(days * daily) : null
   const digits = i.cep.replace(/\D/g, '')
   const km = estimateDistanceKm(digits)
   const outOfArea = digits.length === 8 && km === null
@@ -29,5 +34,5 @@ export function buildQuote(i: { slug: string; start: Date | null; end: Date | nu
     total = r2(sub + adjust)
     if (i.method === 'credit') installment = r2(total / i.installments)
   }
-  return { days, daily, rental, km, band, outOfArea, freight, sub, adjust, total, installment, pct }
+  return { days, daily, rental, km, band, outOfArea, freight, sub, adjust, total, installment, pct, belowMinimum, minDays: MIN_RENTAL_DAYS }
 }
