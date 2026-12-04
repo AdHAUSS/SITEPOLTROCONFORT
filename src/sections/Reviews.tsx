@@ -6,7 +6,7 @@ export default function Reviews() {
     <Section>
       <H2>O que dizem nossos clientes</H2>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {list.map(r => <blockquote key={r.name} data-reveal className={`rounded-3xl p-7 ${reviews.length ? 'border border-navy/10' : 'border border-dashed border-sky'}`}><p className="text-navy/80">{r.text}</p><footer className="mt-4 text-sm font-semibold">{r.name}</footer></blockquote>)}
+        {list.map(r => <blockquote key={r.name} data-reveal className={`rounded-3xl bg-white/60 p-7 ${reviews.length ? 'border border-navy/10' : 'border border-dashed border-sky'}`}><p className="text-navy/80">{r.text}</p><footer className="mt-4 text-sm font-semibold">{r.name}</footer></blockquote>)}
       </div>
     </Section>
   )

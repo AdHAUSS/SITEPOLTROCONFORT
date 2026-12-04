@@ -9,3 +9,12 @@ export function useReveal(key?: unknown) {
     return () => io.disconnect()
   }, [key])
 }
+// Parallax leve: desloca a moldura do banner conforme a rolagem (var --py).
+export function useParallax() {
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let r = 0
+    const f = () => { cancelAnimationFrame(r); r = requestAnimationFrame(() => document.documentElement.style.setProperty('--py', String(Math.min(scrollY, 700) * 0.06))) }
+    addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f)
+  }, [])
+}

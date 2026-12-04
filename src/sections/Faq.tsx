@@ -3,7 +3,7 @@ import Section, { H2 } from '../components/ui/Section'
 import { faq } from '../data/faq'
 export default function Faq() {
   return (
-    <Section id="duvidas" tone="sand">
+    <Section id="duvidas">
       <div className="mx-auto max-w-3xl"><H2>Dúvidas frequentes</H2>
         <div data-reveal className="mt-10 space-y-3">
           {faq.map(f => (
