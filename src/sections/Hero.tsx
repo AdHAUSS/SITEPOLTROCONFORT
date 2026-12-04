@@ -19,7 +19,7 @@ export default function Hero() {
           <div style={{ transform: 'translateY(calc(var(--py, 0) * 1px))' }} className={`aspect-[4/5] overflow-hidden rounded-b-[2rem] rounded-t-full border border-gold/70 bg-ink/40 ${fit === 'contain' ? 'px-8 pt-16' : ''}`}>
             <img src={src} alt={alt} className={`h-full w-full ${fit === 'cover' ? 'object-cover' : 'object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,.45)]'}`} />
           </div>
-          {fit === 'contain' && <figcaption className="mt-3 text-center text-xs text-sky">Sistema LIFT: levantar com o mínimo de esforço</figcaption>}
+          {fit === 'contain' && <figcaption className="mt-3 text-center text-sm text-white/80">Sistema LIFT: levantar com o mínimo de esforço</figcaption>}
         </figure>
       </div>
     </section>

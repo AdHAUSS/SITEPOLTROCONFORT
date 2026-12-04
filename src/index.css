@@ -11,6 +11,8 @@
   --font-script: 'September Script', cursive; /* uso decorativo pontual */
 }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+/* Corrige a rolagem horizontal no mobile: nada pode estourar a largura da tela. */
+html, body { overflow-x: clip; }
 body { @apply bg-sand font-sans text-navy antialiased; background-image: var(--paper); background-blend-mode: multiply; }
 .grain-light { background-image: var(--paper); background-blend-mode: soft-light; }
 .engraved { color: #1F3A5F; text-shadow: 0 1px 0 rgba(255,255,255,.9), 0 -1px 0 rgba(6,28,54,.45); }
