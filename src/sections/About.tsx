@@ -10,8 +10,13 @@ export default function About() {
             drop-shadow segue o formato dos pixels opacos: sombra só
             onde tem foto/van, nada onde está transparente. As bordas
             arredondadas já vêm na própria imagem nova. */}
-        <div data-reveal data-from="left" className="relative">
+        {/* PR #11: a animação de rolagem agora está na própria imagem
+            (data-reveal no <img>), não só no contêiner — ela surge
+            ao entrar na tela, como as imagens das outras seções. */}
+        <div className="relative">
           <img
+            data-reveal
+            data-from="left"
             src={images.about.src}
             alt={images.about.alt}
             loading="lazy"
