@@ -9,6 +9,34 @@ const u = (f: string) => `${import.meta.env.BASE_URL}images/${f}`
 // Para renomear depois, renomeie os arquivos no GitHub e ajuste aqui.
 export const images = {
   hero: { src: u('hero.webp'), alt: 'Paciente se levantando com apoio do sistema LIFT de uma poltrona', fit: 'contain' as Fit },
+  // Carrossel do banner (PR #5, 5 dez 2026): 3 fotos geradas por IA, enviadas
+  // pela Sheila, otimizadas para WebP (~100-150 KB cada). A 1ª é a principal
+  // e mantém o texto atual do site; as outras 2 têm chamada própria, aprovada
+  // pela Sheila. flip: espelha a foto para a pessoa ficar à direita e o
+  // texto à esquerda, como na referência com gradiente azul da marca.
+  heroSlides: [
+    {
+      src: u('hero-pos-operatorio.webp'),
+      alt: 'Mulher em pós-operatório descansando reclinada na poltrona',
+      headline: 'Mais conforto e praticidade durante sua recuperação.',
+      sub: 'Locação de poltronas pós-cirúrgicas com sistema LIFT, entrega, instalação e orientação de uso em São Paulo e região.',
+      flip: true,
+    },
+    {
+      src: u('hero-idoso.webp'),
+      alt: 'Idoso sorrindo ao se levantar da poltrona com o sistema LIFT',
+      headline: 'Levantar com segurança, sem esforço.',
+      sub: 'O sistema LIFT ajuda a levantar e sentar sem forçar o corpo — mais autonomia e menos dor para idosos e para quem está se recuperando.',
+      flip: true,
+    },
+    {
+      src: u('hero-pos-parto.webp'),
+      alt: 'Mãe com o bebê no colo descansando na poltrona no quarto do bebê',
+      headline: 'Descanso e aconchego no pós-parto e na amamentação.',
+      sub: 'Um lugar confortável para descansar, amamentar e ficar pertinho do bebê, com apoio para as pernas e para as costas.',
+      flip: false,
+    },
+  ],
   about: { src: u('sobre.webp'), alt: 'Paciente reclinada em poltrona com apoio para as pernas', fit: 'contain' as Fit },
   spotlight: { src: u('ambiente.webp'), alt: 'Ambiente residencial com poltrona Poltroconfort', fit: 'cover' as Fit },
   // Galeria de cada modelo (1 foto real cada, por enquanto). A foto também aparece no card do catálogo.
