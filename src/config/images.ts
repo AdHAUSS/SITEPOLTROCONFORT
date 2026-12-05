@@ -21,6 +21,11 @@ export const images = {
       headline: 'Mais conforto e praticidade durante sua recuperação.',
       sub: 'Locação de poltronas pós-cirúrgicas com sistema LIFT, entrega, instalação e orientação de uso em São Paulo e região.',
       flip: true,
+      // Ponto focal da foto (PR #6): a cabeça da modelo fica perto do topo
+      // da imagem e, em telas largas, o object-cover cortava o topo.
+      // 0% vertical = o corte vai todo para baixo (chão/tapete); 80% horizontal
+      // = a pessoa (à direita, depois do flip) fica no enquadramento.
+      pos: '80% 0%',
     },
     {
       src: u('hero-idoso.webp'),
@@ -28,6 +33,7 @@ export const images = {
       headline: 'Levantar com segurança, sem esforço.',
       sub: 'O sistema LIFT ajuda a levantar e sentar sem forçar o corpo — mais autonomia e menos dor para idosos e para quem está se recuperando.',
       flip: true,
+      pos: '75% 0%',
     },
     {
       src: u('hero-pos-parto.webp'),
@@ -35,6 +41,7 @@ export const images = {
       headline: 'Descanso e aconchego no pós-parto e na amamentação.',
       sub: 'Um lugar confortável para descansar, amamentar e ficar pertinho do bebê, com apoio para as pernas e para as costas.',
       flip: false,
+      pos: '85% 0%',
     },
   ],
   about: { src: u('sobre.webp'), alt: 'Paciente reclinada em poltrona com apoio para as pernas', fit: 'contain' as Fit },
