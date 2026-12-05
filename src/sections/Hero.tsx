@@ -24,10 +24,12 @@ export default function Hero() {
   const slide = slides[active]
   return (
     <section id="inicio" aria-roledescription="carrossel" aria-label="Banners da Poltroconfort" className="relative overflow-hidden rounded-b-[2.5rem] bg-navy text-white md:rounded-b-[4rem]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      {/* Fotos em tela cheia, com fade entre elas */}
+      {/* Fotos em tela cheia, com fade entre elas. objectPosition vem de
+          images.heroSlides (pos): topo da foto preservado, para a cabeça
+          dos modelos não ser cortada em telas largas. */}
       {slides.map((s, i) => (
         <div key={s.src} aria-hidden={i !== active} className={`absolute inset-0 transition-opacity duration-1000 ${i === active ? 'opacity-100' : 'opacity-0'}`}>
-          <img src={s.src} alt="" fetchPriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} className={`h-full w-full object-cover ${s.flip ? '-scale-x-100' : ''}`} />
+          <img src={s.src} alt="" fetchPriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} style={{ objectPosition: s.pos }} className={`h-full w-full object-cover ${s.flip ? '-scale-x-100' : ''}`} />
           {/* Gradiente azul da marca: forte à esquerda (texto), transparente à direita (foto) */}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#061c36] via-[#061c36]/85 to-[#061c36]/15 md:via-[#061c36]/70 md:to-[#061c36]/5" />
         </div>
