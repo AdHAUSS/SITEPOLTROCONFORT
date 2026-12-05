@@ -4,17 +4,18 @@ export default function About() {
   return (
     <Section>
       <div className="grid items-center gap-12 md:grid-cols-2">
-        {/* PR #9: sem faixa azul e sem card branco — a faixa ficou um
-            retângulo sólido feio no print. Só a foto, com bordas
-            arredondadas e sombra suave para dar volume. A parte
-            transparente à esquerda da foto deixa a van sobre o fundo
-            areia do site, sem fundo branco por trás. */}
+        {/* PR #10: sombra por drop-shadow (filtro), não box-shadow.
+            O box-shadow do PR #9 desenhava um retângulo atrás da imagem
+            inteira, inclusive na parte transparente à esquerda. O
+            drop-shadow segue o formato dos pixels opacos: sombra só
+            onde tem foto/van, nada onde está transparente. As bordas
+            arredondadas já vêm na própria imagem nova. */}
         <div data-reveal data-from="left" className="relative">
           <img
             src={images.about.src}
             alt={images.about.alt}
             loading="lazy"
-            className="h-auto w-full rounded-[2.5rem] shadow-[0_24px_48px_rgba(6,28,54,.16)]"
+            className="h-auto w-full drop-shadow-[0_20px_24px_rgba(6,28,54,.20)]"
           />
         </div>
         <div><H2>Muito além da locação de uma poltrona.</H2>
