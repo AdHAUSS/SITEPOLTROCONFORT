@@ -10,11 +10,13 @@
   --paper: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='p' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' seed='7' result='t'/><feDiffuseLighting in='t' lighting-color='white' surfaceScale='1.4'><feDistantLight azimuth='50' elevation='68'/></feDiffuseLighting><feComponentTransfer><feFuncR type='linear' slope='.55' intercept='.45'/><feFuncG type='linear' slope='.55' intercept='.45'/><feFuncB type='linear' slope='.55' intercept='.45'/></feComponentTransfer></filter><rect width='100%25' height='100%25' filter='url(%23p)'/></svg>");
   --font-script: 'September Script', cursive; /* uso decorativo pontual */
 }
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-/* Âncoras: o título da seção deve começar logo abaixo do header fixo
-   (64–80 px). scroll-margin-top vale também para o scrollIntoView do
-   useRoute, que ignora o scroll-padding do html. */
-section[id], footer[id] { scroll-margin-top: 4.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 0; }
+/* Âncoras (PR #4): NÃO somar deslocamento aqui. O único deslocamento é
+   calculado em src/lib/useRoute.ts (altura real do header + 12 px).
+   scroll-padding-top e scroll-margin-top somavam com o padding da seção
+   e deixavam o título ~190 px abaixo do header, com o fim da seção
+   anterior aparecendo no topo. */
+section[id], footer[id] { scroll-margin-top: 0; }
 /* Corrige a rolagem horizontal no mobile: nada pode estourar a largura da tela. */
 html, body { overflow-x: clip; }
 body { @apply bg-sand font-sans text-navy antialiased; background-image: var(--paper); background-blend-mode: multiply; }

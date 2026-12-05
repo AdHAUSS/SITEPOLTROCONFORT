@@ -14,7 +14,7 @@ const InstagramIcon = ({ size = 28, className = '' }: { size?: number; className
 )
 export default function Footer() {
   return (
-    <footer id="contato" className="grain-light scroll-mt-[4.5rem] rounded-t-[2.5rem] border-t border-gold/20 bg-navy py-12 text-white/80 md:rounded-t-[4rem] md:py-16">
+    <footer id="contato" className="grain-light rounded-t-[2.5rem] border-t border-gold/20 bg-navy py-12 text-white/80 md:rounded-t-[4rem] md:py-16">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-3">
         <div><img src={logo} alt="Poltroconfort" width={589} height={419} className="h-16 w-auto" /><p className="mt-4 max-w-xs text-sm">{brand.about}</p></div>
         <nav aria-label="Rodapé" className="flex flex-col gap-2 text-sm"><span className="mb-1 text-xs font-semibold uppercase tracking-wider text-white/50">Navegação</span>{nav.map(n => <a key={n.href} href={n.href} className="w-fit hover:text-gold">{n.label}</a>)}</nav>
