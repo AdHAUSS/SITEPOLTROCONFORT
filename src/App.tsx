@@ -21,6 +21,6 @@ export default function App() {
   const { key, page, slug } = useRoute()
   useReveal(key)
   useParallax()
-  useEffect(() => { const p = products.find(x => x.slug === slug); document.title = page === 'simulator' ? 'Simular locação | Poltroconfort' : p ? `${p.name} | Poltroconfort` : HOME_TITLE }, [slug, page])
+  useEffect(() => { const p = products.find(x => x.slug === slug); document.title = page === 'simulator' ? 'Simular locação | PoltroConfort' : p ? `${p.name} | PoltroConfort` : HOME_TITLE }, [slug, page])
   return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : <><Hero /><About /><ForWhom /><Catalog /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</main><Footer /><FloatingWhatsApp /></>)
 }

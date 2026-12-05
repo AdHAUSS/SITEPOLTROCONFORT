@@ -44,8 +44,8 @@ export const images = {
       pos: '85% 0%',
     },
   ],
-  about: { src: u('entrega.webp'), alt: 'Equipe Poltroconfort com a van de entrega, levando a poltrona até a casa da cliente', fit: 'contain' as Fit },
-  spotlight: { src: u('ambiente.webp'), alt: 'Ambiente residencial com poltrona Poltroconfort', fit: 'cover' as Fit },
+  about: { src: u('entrega.webp'), alt: 'Equipe PoltroConfort com a van de entrega, levando a poltrona até a casa da cliente', fit: 'contain' as Fit },
+  spotlight: { src: u('ambiente.webp'), alt: 'Ambiente residencial com poltrona PoltroConfort', fit: 'cover' as Fit },
   // Galeria de cada modelo (1 foto real cada, por enquanto). A foto também aparece no card do catálogo.
   products: {
     compacto: [u('WhatsApp%20Image%202026-12-04%20at%2016.53.44%20(1).jpeg')],
