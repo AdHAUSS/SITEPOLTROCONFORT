@@ -25,7 +25,7 @@ export const images = {
       // da imagem e, em telas largas, o object-cover cortava o topo.
       // 0% vertical = o corte vai todo para baixo (chão/tapete); 80% horizontal
       // = a pessoa (à direita, depois do flip) fica no enquadramento.
-      pos: '80% 0%',
+      pos: '20% 0%',
     },
     {
       src: u('hero-idoso.webp'),
@@ -33,7 +33,7 @@ export const images = {
       headline: 'Levantar com segurança, sem esforço.',
       sub: 'O sistema LIFT ajuda a levantar e sentar sem forçar o corpo — mais autonomia e menos dor para idosos e para quem está se recuperando.',
       flip: true,
-      pos: '75% 0%',
+      pos: '25% 0%',
     },
     {
       src: u('hero-pos-parto.webp'),
