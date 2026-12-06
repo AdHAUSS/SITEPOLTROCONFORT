@@ -18,6 +18,9 @@ import FinalCta from './sections/FinalCta'
 import ModelPage from './pages/ModelPage'
 import SimulatorPage from './pages/SimulatorPage'
 import ProcedurePage from './pages/ProcedurePage'
+import LegalPage from './pages/LegalPage'
+import CookieBanner from './components/layout/CookieBanner'
+import { legalPages } from './data/legal'
 const HOME_TITLE = document.title
 export default function App() {
   const { key, page, slug } = useRoute()
@@ -27,7 +30,8 @@ export default function App() {
     if (page === 'simulator') { document.title = 'Simular locação | PoltroConfort'; return }
     if (page === 'model') { const p = products.find(x => x.slug === slug); document.title = p ? `${p.name} | PoltroConfort` : HOME_TITLE; return }
     if (page === 'procedure') { const pr = procedures.find(x => x.slug === slug); document.title = pr ? `${pr.title} | PoltroConfort` : HOME_TITLE; return }
+    if (page === 'legal') { const lp = legalPages[slug ?? '']; document.title = lp ? `${lp.title} | PoltroConfort` : HOME_TITLE; return }
     document.title = HOME_TITLE
   }, [slug, page])
-  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : page === 'procedure' && slug ? <ProcedurePage key={slug} slug={slug} /> : <><Hero /><About /><ForWhom /><Catalog /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</main><Footer /><FloatingWhatsApp /></>)
+  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : page === 'procedure' && slug ? <ProcedurePage key={slug} slug={slug} /> : page === 'legal' && slug ? <LegalPage key={slug} slug={slug} /> : <><Hero /><About /><ForWhom /><Catalog /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</main><Footer /><FloatingWhatsApp /><CookieBanner /></>)
 }

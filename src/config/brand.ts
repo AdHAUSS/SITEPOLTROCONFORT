@@ -8,8 +8,10 @@ export const brand = {
   // Trocar pelo WhatsApp oficial da PoltroConfort antes do lançamento.
   whatsappNumber: '5511959914018',
   instagramUrl: 'https://www.instagram.com/poltroconfort_ofc/',
-  privacyUrl: '',
-  email: '',
+  privacyUrl: '/privacidade',
+  termsUrl: '/termos',
+  cancellationUrl: '/cancelamento',
+  email: 'poltroconfort@gmail.com',
 }
 export const nav = [
   { label: 'Início', href: '/' },

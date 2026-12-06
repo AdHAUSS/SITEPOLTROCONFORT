@@ -32,7 +32,12 @@ export default function Footer() {
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-white/10 px-5 pt-6 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
         <span>Área de atendimento: {brand.area}</span>
-        <a href={brand.privacyUrl || '#contato'} className="hover:text-gold">Política de privacidade</a>
+        <nav aria-label="Informações legais" className="flex flex-wrap gap-x-5 gap-y-2">
+          <a href={brand.privacyUrl || '#contato'} className="hover:text-gold">Política de privacidade</a>
+          <a href={brand.termsUrl || '#contato'} className="hover:text-gold">Termos de uso</a>
+          <a href={brand.cancellationUrl || '#contato'} className="hover:text-gold">Cancelamento e reembolso</a>
+          <button type="button" onClick={() => dispatchEvent(new Event('poltroconfort:open-cookie-preferences'))} className="hover:text-gold">Preferências de cookies</button>
+        </nav>
       </div>
       <p className="mx-auto mt-6 max-w-6xl px-5 text-sm text-white/70">© {new Date().getFullYear()} {brand.name}. Todos os direitos reservados.</p>
     </footer>
