@@ -30,8 +30,7 @@ export default function ForWhom() {
           </li>
         ))}
       </ul>
-      <p data-reveal className="mt-8 text-center text-navy/80">A diferença entre os modelos é o tamanho — escolha o que cabe no seu espaço e no seu corpo.</p>
-      <div data-reveal className="mt-6 text-center"><Button href={routes.simulator}>Simular Minha Locação</Button></div>
+      <div data-reveal className="mt-8 text-center"><Button href={routes.simulator}>Simular Minha Locação</Button></div>
     </Section>
   )
 }
