@@ -10,6 +10,7 @@ import Hero from './sections/Hero'
 import About from './sections/About'
 import ForWhom from './sections/ForWhom'
 import Catalog from './sections/Catalog'
+import ServiceAreas from './sections/ServiceAreas'
 import HowItWorks from './sections/HowItWorks'
 import Differentials from './sections/Differentials'
 import Reviews from './sections/Reviews'
@@ -33,5 +34,5 @@ export default function App() {
     if (page === 'legal') { const lp = legalPages[slug ?? '']; document.title = lp ? `${lp.title} | PoltroConfort` : HOME_TITLE; return }
     document.title = HOME_TITLE
   }, [slug, page])
-  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : page === 'procedure' && slug ? <ProcedurePage key={slug} slug={slug} /> : page === 'legal' && slug ? <LegalPage key={slug} slug={slug} /> : <><Hero /><About /><ForWhom /><Catalog /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</main><Footer /><FloatingWhatsApp /><CookieBanner /></>)
+  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : page === 'procedure' && slug ? <ProcedurePage key={slug} slug={slug} /> : page === 'legal' && slug ? <LegalPage key={slug} slug={slug} /> : <><Hero /><About /><ForWhom /><Catalog /><ServiceAreas /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</main><Footer /><FloatingWhatsApp /><CookieBanner /></>)
 }

@@ -5,7 +5,7 @@ export const faq = [
   { q: 'A entrega e instalação estão incluídas?', a: 'Entregamos no seu endereço, fazemos a instalação, o posicionamento e a orientação de uso. Valor do frete calculado conforme distância da entrega.' },
   { q: 'Como funciona o período de locação?', a: 'A locação mínima é de 5 dias. A partir disso você decide qual o melhor tempo para locar a sua PoltroConfort, caso tenha dúvidas sobre o período necessário chame um de nossos especialistas no whatsapp que te auxiliaremos.' },
   { q: 'Como faço para solicitar uma reserva?', a: 'Faça a simulação da locação e finalize a confirmação pelo WhatsApp.' },
-  { q: 'Quais regiões são atendidas?', a: 'São Paulo Capital e região metropolitana.' },
+  { q: 'Quais regiões são atendidas?', a: 'São Paulo Capital, ABCD, Guarulhos, Osasco e região, Jundiaí e região e Baixada Santista.' },
 ]
 export const reviews: { name: string; text: string; date: string }[] = [
   // Depoimentos reais enviados pela Sheila em 6 dez 2026 (prints de
