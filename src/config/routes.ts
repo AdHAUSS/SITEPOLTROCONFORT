@@ -12,6 +12,9 @@ export const routes = {
   model: (slug: string) => `/poltronas/${slug}`,
   reserve: (slug: string) => `/poltronas/${slug}/reserva`,
   procedure: (slug: string) => `/para-quem/${slug}`,
+  privacy: '/privacidade',
+  terms: '/termos',
+  cancellation: '/cancelamento',
 }
 // Âncoras de seção da página inicial (o link inclui a rota da home).
 export const anchors = {

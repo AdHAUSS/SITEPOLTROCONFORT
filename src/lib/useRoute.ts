@@ -103,6 +103,7 @@ export function useRoute() {
   const parts = loc.path.split('/').filter(Boolean)
   const page = loc.path === '/simular' ? 'simulator'
     : parts[0] === 'poltronas' ? 'model'
-    : parts[0] === 'para-quem' ? 'procedure' : 'home'
+    : parts[0] === 'para-quem' ? 'procedure'
+    : parts[0] === 'privacidade' || parts[0] === 'termos' || parts[0] === 'cancelamento' ? 'legal' : 'home'
   return { key: loc.path + loc.hash, page, slug: parts[1] ?? null, reserve: loc.path.endsWith('/reserva') }
 }
