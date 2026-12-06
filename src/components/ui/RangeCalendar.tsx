@@ -21,7 +21,7 @@ export default function RangeCalendar({ start, end, onChange, onShortRange }: { 
   const canPrev = view > new Date(today.getFullYear(), today.getMonth(), 1)
   const nav = (n: number) => setView(new Date(view.getFullYear(), view.getMonth() + n, 1))
   return (
-    <div className="rounded-2xl border border-navy/10 bg-white p-4">
+    <div className="flex flex-1 flex-col rounded-2xl border border-navy/10 bg-white p-4">
       <div className="mb-3 flex items-center justify-between">
         <button type="button" aria-label="Mês anterior" disabled={!canPrev} onClick={() => nav(-1)} className="grid h-12 w-12 place-items-center rounded-full hover:bg-sand disabled:opacity-30"><ChevronLeft size={20} /></button>
         <strong className="font-display text-lg">{MONTHS[view.getMonth()]} {view.getFullYear()}</strong>
@@ -29,6 +29,8 @@ export default function RangeCalendar({ start, end, onChange, onShortRange }: { 
       </div>
       <div className="grid grid-cols-7 gap-1 text-center text-sm sm:gap-2">
         {WD.map((w, i) => <span key={i} className="py-1 text-sm text-navy/70">{w}</span>)}
+      </div>
+      <div className="mt-1 grid flex-1 auto-rows-fr grid-cols-7 gap-1 text-center text-sm sm:gap-2">
         {cells.map((d, i) => {
           if (!d) return <span key={i} />
           const t = d.getTime(), past = d < today
@@ -40,7 +42,7 @@ export default function RangeCalendar({ start, end, onChange, onShortRange }: { 
           const disabled = past || tooShort
           const label = d.toLocaleDateString('pt-BR', { dateStyle: 'full' }) + (tooShort ? ` (abaixo da locação mínima de ${MIN_RENTAL_DAYS} dias)` : '')
           return <button key={i} type="button" disabled={disabled} aria-pressed={!!edge} aria-label={label} onClick={() => pick(d)}
-            className={`mx-auto grid h-9 w-9 place-items-center rounded-full text-sm transition-colors sm:h-11 sm:w-11 sm:text-base ${edge ? 'bg-navy text-white' : mid ? 'bg-gold/30' : 'hover:bg-sand'} ${past || tooShort ? 'text-navy/30' : ''}`}>{d.getDate()}</button>
+            className={`mx-auto grid h-9 w-9 place-items-center self-center rounded-full text-sm transition-colors sm:h-11 sm:w-11 sm:text-base lg:h-12 lg:w-12 ${edge ? 'bg-navy text-white' : mid ? 'bg-gold/30' : 'hover:bg-sand'} ${past || tooShort ? 'text-navy/30' : ''}`}>{d.getDate()}</button>
         })}
       </div>
       <p className="mt-3 text-sm text-navy/70">Locação mínima de {MIN_RENTAL_DAYS} dias.</p>
