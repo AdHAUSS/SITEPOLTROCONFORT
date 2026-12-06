@@ -105,5 +105,12 @@ export function useRoute() {
     : parts[0] === 'poltronas' ? 'model'
     : parts[0] === 'para-quem' ? 'procedure'
     : parts[0] === 'privacidade' || parts[0] === 'termos' || parts[0] === 'cancelamento' ? 'legal' : 'home'
-  return { key: loc.path + loc.hash, page, slug: parts[1] ?? null, reserve: loc.path.endsWith('/reserva') }
+  // PR #22 — o slug das páginas legais é o primeiro segmento (/privacidade,
+  // /termos, /cancelamento), não o segundo. Antes o slug era sempre
+  // parts[1], que é null nessas rotas, e o App só renderiza a LegalPage
+  // quando há slug — então o clique no rodapé caía na home e voltava
+  // para o topo do site. Nas páginas de modelo/procedimento o slug
+  // continua sendo o segundo segmento (/poltronas/<slug>).
+  const slug = page === 'legal' ? parts[0] ?? null : parts[1] ?? null
+  return { key: loc.path + loc.hash, page, slug, reserve: loc.path.endsWith('/reserva') }
 }
