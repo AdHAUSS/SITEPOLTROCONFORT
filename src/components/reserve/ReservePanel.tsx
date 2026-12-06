@@ -50,6 +50,15 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
   const city = addrState === 'ok' ? (addr && addr.city ? `${addr.city}${addr.state ? ` - ${addr.state}` : ''}` : manual.city) : manual.city
   const addressOk = street.trim() !== '' && district.trim() !== '' && city.trim() !== ''
   const canReserve = q.total !== null && num.trim() !== '' && addressOk
+  // O que falta preencher (aviso em vermelho no resumo).
+  const missing: string[] = []
+  if (!p) missing.push('Escolha a poltrona')
+  if (!start || !end) missing.push('Escolha o período da locação')
+  else if (q.belowMinimum) missing.push(`Escolha um período de ao menos ${MIN_RENTAL_DAYS} dias`)
+  if (cepDigits.length !== 8) missing.push('Informe o CEP de entrega')
+  else if (q.outOfArea) missing.push('CEP fora da área de atendimento')
+  else if (!addressOk) missing.push('Confira o endereço de entrega')
+  if (num.trim() === '') missing.push('Informe o número da casa')
   const addressLine = addressOk ? `${street.trim()}, ${num.trim()}${comp.trim() ? ` - ${comp.trim()}` : ''} — ${district.trim()}, ${city.trim()}` : ''
   const msg = q.total === null ? '' : [`Olá! Quero reservar a poltrona ${p?.name}.`, `Período: ${fmtDate(start!)} a ${fmtDate(end!)} (${q.days} dias)`, `Entrega: ${addressLine} — CEP ${fmtCep(cep)} (aprox. ${q.km} km do centro de SP)`, `Diárias: ${q.days} x ${brl(q.daily)} = ${brl(q.rental!)}`, `Frete: ${brl(q.freight!)}`, `Pagamento: ${payTxt}`, `Total: ${brl(q.total)}`].join('\n')
   const row = 'flex justify-between gap-4 py-2'
@@ -60,20 +69,22 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
       <div className="mt-8 grid gap-10 lg:grid-cols-2">
         <div data-reveal data-from="left" className="flex flex-col">
           <H n={1 + off}>Período da locação</H>
-          <RangeCalendar start={start} end={end} onChange={(s, e) => { setShortNotice(false); setStart(s); setEnd(e) }} onShortRange={() => setShortNotice(true)} />
-          <p className="mt-auto pt-3 text-sm text-navy/70" aria-live="polite">{!start ? `Toque no dia de início da locação. Locação mínima de ${MIN_RENTAL_DAYS} dias.` : !end ? `Início em ${fmtDate(start)}. Agora toque no dia de término — no mínimo ${MIN_RENTAL_DAYS} dias depois do início.` : <>De {fmtDate(start)} a {fmtDate(end)}: <strong className="text-navy">{q.days} {q.days === 1 ? 'dia' : 'dias'} de locação</strong></>}</p>
+          <div className="flex flex-1 flex-col">
+            <RangeCalendar start={start} end={end} onChange={(s, e) => { setShortNotice(false); setStart(s); setEnd(e) }} onShortRange={() => setShortNotice(true)} />
+          </div>
+          <p className="pt-3 text-sm text-navy/70" aria-live="polite">{!start ? `Toque no dia de início da locação. Locação mínima de ${MIN_RENTAL_DAYS} dias.` : !end ? `Início em ${fmtDate(start)}. Agora toque no dia de término — no mínimo ${MIN_RENTAL_DAYS} dias depois do início.` : <>De {fmtDate(start)} a {fmtDate(end)}: <strong className="text-navy">{q.days} {q.days === 1 ? 'dia' : 'dias'} de locação</strong></>}</p>
           {shortNotice && <p role="alert" className="mt-2 text-sm font-semibold text-navy">A locação mínima é de {MIN_RENTAL_DAYS} dias. Escolha um término pelo menos {MIN_RENTAL_DAYS} dias depois do início.</p>}
           {q.belowMinimum && <p role="alert" className="mt-2 text-sm font-semibold text-navy">A locação mínima é de {MIN_RENTAL_DAYS} dias. Ajuste o período para continuar.</p>}
         </div>
         <div data-reveal data-from="right" className="flex flex-col">
-          <div className="flex flex-1 flex-col">
+          <div className="flex flex-col">
             <H n={2 + off}>Entrega</H>
             <label htmlFor="cep" className="text-sm text-navy/70">CEP do endereço de entrega</label>
             <input id="cep" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" value={fmtCep(cep)} onChange={e => { setCep(e.target.value); setManual({ street: '', district: '', city: '' }) }} className={inputCls} />
             <p className="mt-2 text-sm text-navy/70" aria-live="polite">{q.outOfArea ? 'CEP fora da área de atendimento (São Paulo e região).' : q.freight !== null ? `Cerca de ${q.km} km do ${c.shipping.origin}. Frete: ${brl(q.freight)}.` : 'Informe o CEP para calcular o frete.'}</p>
-            {addrState === 'loading' && <p className="mt-2 text-sm text-navy/70" aria-live="polite">Buscando endereço…</p>}
+            {addrState === 'loading' && <p className="order-4 mt-2 text-sm text-navy/70 lg:order-5" aria-live="polite">Buscando endereço…</p>}
             {addrState === 'ok' && addr && (
-              <div className="mt-3 rounded-2xl border border-navy/10 bg-white p-4 text-sm" aria-live="polite">
+              <div className="order-4 mt-3 rounded-2xl border border-navy/10 bg-white p-4 text-sm lg:order-5" aria-live="polite">
                 <p className="font-semibold text-navy">Confira o endereço</p>
                 <dl className="mt-2 space-y-1 text-navy/80">
                   <div className="flex gap-2"><dt className="w-14 shrink-0 text-navy/60">Rua</dt><dd className="min-w-0 flex-1">{addr.street || <input aria-label="Rua" placeholder="Digite a rua" value={manual.street} onChange={e => setManual({ ...manual, street: e.target.value })} className="w-full rounded-full border border-navy/20 px-3 py-1 outline-none focus:border-gold" />}</dd></div>
@@ -83,7 +94,7 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
               </div>
             )}
             {(addrState === 'notfound' || addrState === 'error') && (
-              <div className="mt-3 rounded-2xl border border-navy/10 bg-white p-4 text-sm" aria-live="polite">
+              <div className="order-4 mt-3 rounded-2xl border border-navy/10 bg-white p-4 text-sm lg:order-5" aria-live="polite">
                 <p className="font-semibold text-navy">Não encontramos esse CEP. Confira o número digitado ou complete o endereço abaixo.</p>
                 <label htmlFor="m-street" className="mt-3 block text-navy/70">Rua</label>
                 <input id="m-street" placeholder="Rua" value={manual.street} onChange={e => setManual({ ...manual, street: e.target.value })} className={inputCls} />
@@ -93,7 +104,7 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
                 <input id="m-city" placeholder="Cidade - UF" value={manual.city} onChange={e => setManual({ ...manual, city: e.target.value })} className={inputCls} />
               </div>
             )}
-            <div className="mt-auto grid gap-4 pt-4 sm:grid-cols-2">
+            <div className="order-5 grid gap-4 pt-4 sm:grid-cols-2 lg:order-4">
               <div>
                 <label htmlFor="num" className="text-sm text-navy/70">Número da casa</label>
                 <input id="num" autoComplete="address-line2" placeholder="123" value={num} onChange={e => setNum(e.target.value)} className={inputCls} />
@@ -104,7 +115,7 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
               </div>
             </div>
           </div>
-          <div className="mt-8">
+          <div className="mt-auto pt-8">
             <H n={3 + off}>Pagamento</H>
             <div role="group" aria-label="Forma de pagamento" className="flex flex-wrap gap-2">
               {methods.map(m => <button key={m.id} type="button" aria-pressed={method === m.id} onClick={() => setMethod(m.id)} className={`rounded-full border px-4 py-2 text-sm transition-colors ${method === m.id ? 'border-navy bg-navy text-white' : 'border-navy/30 hover:border-navy'}`}>{m.label}{m.id === 'pix' && <span className="ml-2 text-sm text-gold">{q.pct}% off</span>}</button>)}
@@ -120,14 +131,24 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
         <dl className="mt-3 divide-y divide-white/10 text-sm">
           <div className={row}><dt>{p ? p.name : 'Poltrona'}{q.days && p ? ` · ${q.days} diárias` : ''}</dt><dd>{q.rental !== null ? brl(q.rental) : q.belowMinimum ? `mínimo de ${MIN_RENTAL_DAYS} dias` : p ? 'escolha o período' : 'escolha a poltrona'}</dd></div>
           <div className={row}><dt>Frete{q.band !== null ? ` (faixa ${q.band + 1})` : ''}</dt><dd>{q.freight !== null ? brl(q.freight) : 'informe o CEP'}</dd></div>
+          <div className="hidden justify-between gap-4 py-2 lg:flex"><dt>Entrega</dt><dd className="text-right">{addressOk ? addressLine : q.freight !== null ? 'confirme o endereço' : 'informe o CEP'}</dd></div>
           {q.adjust !== 0 && <div className={row}><dt>{method === 'pix' ? `Desconto Pix (${q.pct}%)` : `Taxa de parcelamento (${q.pct}%)`}</dt><dd className={method === 'pix' ? 'text-gold' : ''}>{q.adjust < 0 ? '-' : '+'}{brl(Math.abs(q.adjust))}</dd></div>}
         </dl>
-        <div className="mt-3 border-t border-gold/40 pt-4 text-center">
-          <span className="block font-display text-xl">Total</span>
-          <strong className="mt-1 block font-display text-3xl text-gold">{q.total !== null ? brl(q.total) : '—'}</strong>
-          {method === 'credit' && q.installment && <p className="mt-1 text-sm text-white/70">{n}x de {brl(q.installment)}</p>}
+        <div className="mt-3 flex flex-col items-center border-t border-gold/40 pt-4 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
+          <span className="font-display text-xl">Total</span>
+          <strong className="mt-1 font-display text-3xl text-gold lg:mt-0">{q.total !== null ? brl(q.total) : '—'}</strong>
         </div>
-        <div className="mt-6">{canReserve ? <Button href={ctaHref(msg)}>Reservar pelo WhatsApp</Button> : <p className="text-center text-sm text-white/70">Complete poltrona, datas, CEP, endereço e número para liberar a reserva. A locação mínima é de {MIN_RENTAL_DAYS} dias.</p>}</div>
+        {method === 'credit' && q.installment && <p className="mt-1 text-center text-sm text-white/70 lg:text-right">{n}x de {brl(q.installment)}</p>}
+        <div className="mt-6">
+          {canReserve ? (
+            <div className="flex justify-center lg:justify-start"><Button href={ctaHref(msg)}>Reservar pelo WhatsApp</Button></div>
+          ) : (
+            <div role="alert" className="rounded-2xl border border-red-300/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+              <p className="font-semibold text-red-100">Falta preencher:</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5">{missing.map(m => <li key={m}>{m}</li>)}</ul>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )
