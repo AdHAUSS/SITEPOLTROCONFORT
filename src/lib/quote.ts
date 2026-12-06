@@ -8,11 +8,16 @@ export const fmtCep = (v: string) => { const d = v.replace(/\D/g, '').slice(0, 8
 // de horário de verão nem em datas passadas. Início e término contam como diárias.
 export const countDays = (s: Date, e: Date) => Math.round((Date.UTC(e.getFullYear(), e.getMonth(), e.getDate()) - Date.UTC(s.getFullYear(), s.getMonth(), s.getDate())) / 86400000) + (c.rental.inclusiveEnd ? 1 : 0)
 export const belowMinimumDays = (days: number | null) => days !== null && days < MIN_RENTAL_DAYS
-// PLACEHOLDER: distância fictícia a partir do prefixo do CEP (Grande SP = 01000 a 09999).
+// PLACEHOLDER: distância fictícia a partir do prefixo do CEP. Faixas aceitas:
+// Grande SP (01000–09999), Baixada Santista (11000–11999) e Jundiaí e região
+// (13200–13299) — as macrorregiões da seção "Onde Atendemos?". Fora delas,
+// o CEP cai em "fora da área de atendimento".
 // Ponto de integração: trocar por geolocalização real do CEP (distância ao centro de SP).
 export function estimateDistanceKm(digits: string): number | null {
   const p = Number(digits.slice(0, 5))
-  if (digits.length !== 8 || p < 1000 || p > 9999) return null
+  if (digits.length !== 8) return null
+  const inRange = (p >= 1000 && p <= 9999) || (p >= 11000 && p <= 11999) || (p >= 13200 && p <= 13299)
+  if (!inRange) return null
   return Math.min(c.shipping.maxKm, Math.round((p - 1000) / 150))
 }
 export function buildQuote(i: { slug: string; start: Date | null; end: Date | null; cep: string; method: Method; installments: number }) {
