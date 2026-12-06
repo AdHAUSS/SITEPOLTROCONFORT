@@ -34,7 +34,7 @@ export default function Footer() {
         <span>Área de atendimento: {brand.area}</span>
         <a href={brand.privacyUrl || '#contato'} className="hover:text-gold">Política de privacidade</a>
       </div>
-      <p className="mx-auto mt-6 max-w-6xl px-5 text-sm text-white/70">© {new Date().getFullYear()} {brand.name}. Todos os direitos reservados. CNPJ: a definir.</p>
+      <p className="mx-auto mt-6 max-w-6xl px-5 text-sm text-white/70">© {new Date().getFullYear()} {brand.name}. Todos os direitos reservados.</p>
     </footer>
   )
 }
