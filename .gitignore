@@ -1,2 +1,9 @@
 node_modules
 dist
+# PR #23 — dica 1 do vídeo da Sophia Scatola (@sophscatola): nenhuma
+# chave de API pode ir para o repositório público. O .gitignore antigo
+# só ignorava node_modules e dist: um .env criado por engano seria
+# commitado. Estas linhas garantem que nenhum arquivo .env entre no Git.
+.env
+.env.*
+!.env.example
