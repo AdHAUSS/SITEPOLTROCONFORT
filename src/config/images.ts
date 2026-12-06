@@ -1,7 +1,21 @@
 // Todos os espaços de imagem do site. Troque o arquivo em public/images (ver LEIA-ME.txt) ou o caminho aqui.
 // fit: 'cover' = fotografia preenchendo o quadro | 'contain' = recorte de produto com margem.
 export type Fit = 'cover' | 'contain'
-const u = (f: string) => `${import.meta.env.BASE_URL}images/${f}`
+// PR #16 — caminho absoluto a partir da raiz do site, e não relativo ('./').
+// O BASE_URL do Vite é './', então './images/foto.webp' resolvia em relação
+// à URL da página: na home funcionava, mas nas páginas com rota real
+// (/para-quem/pos-parto, /poltronas/compacto) virava
+// /para-quem/images/foto.webp — que não existe — e a imagem quebrava,
+// mostrando só o texto alternativo (print da Sheila, página de pós-parto).
+// Agora o caminho é /SITEPOLTROCONFORT/images/... no GitHub Pages e
+// /images/... no domínio final, e funciona em qualquer rota.
+function appRoot(): string {
+  if (typeof location === 'undefined') return '/'
+  return location.pathname === '/SITEPOLTROCONFORT' || location.pathname.startsWith('/SITEPOLTROCONFORT/')
+    ? '/SITEPOLTROCONFORT/'
+    : '/'
+}
+const u = (f: string) => `${appRoot()}images/${f}`
 // ATENÇÃO (4 dez 2026): cada modelo tem UMA foto real por enquanto.
 // A Sheila subiu as fotos com os nomes originais do WhatsApp em
 // public/images/ (sem renomear, e as antigas modelo-a/b/c.webp ficaram lá).

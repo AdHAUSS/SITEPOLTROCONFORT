@@ -19,6 +19,10 @@ export interface Procedure {
   faq: { q: string; a: string }[]
   image: string
   imageAlt: string
+  // Ponto focal da foto (PR #16): a página mostra a foto em 21:9 no
+  // computador e em 16:9 no celular, que corta as laterais. O pos mantém a
+  // pessoa no enquadramento no celular. Medido na foto original, sem flip.
+  pos: string
 }
 const minDays = 'O período mínimo de locação é de 5 dias.'
 export const procedures: Procedure[] = [
@@ -41,6 +45,7 @@ export const procedures: Procedure[] = [
     ],
     image: images.heroSlides[0].src,
     imageAlt: 'Mulher em pós-operatório descansando reclinada na poltrona',
+    pos: '25% 0%',
   },
   {
     slug: 'ortopedia',
@@ -61,6 +66,7 @@ export const procedures: Procedure[] = [
     ],
     image: images.heroSlides[1].src,
     imageAlt: 'Idoso sorrindo ao se levantar da poltrona com o sistema LIFT',
+    pos: '30% 0%',
   },
   {
     slug: 'pos-parto',
@@ -81,6 +87,7 @@ export const procedures: Procedure[] = [
     ],
     image: images.heroSlides[2].src,
     imageAlt: 'Mãe com o bebê no colo descansando na poltrona no quarto do bebê',
+    pos: '75% 0%',
   },
   {
     slug: 'idosos',
@@ -101,5 +108,6 @@ export const procedures: Procedure[] = [
     ],
     image: images.heroSlides[1].src,
     imageAlt: 'Idoso sorrindo ao se levantar da poltrona com o sistema LIFT',
+    pos: '30% 0%',
   },
 ]
