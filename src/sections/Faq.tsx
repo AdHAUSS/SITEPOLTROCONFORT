@@ -9,7 +9,7 @@ export default function Faq() {
           {faq.map(f => (
             <details key={f.q} className="group rounded-2xl bg-white px-6 py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">{f.q}<ChevronDown className="shrink-0 transition-transform group-open:rotate-180" /></summary>
-              <p className="mt-3 text-navy/80">{f.a}{f.provisional && <span className="ml-2 text-xs text-ink">(texto provisório)</span>}</p>
+              <p className="mt-3 text-navy/80">{f.a}</p>
             </details>
           ))}
         </div>
