@@ -57,7 +57,7 @@ export default function Hero() {
         <div key={active}>
           <h1 className="hero-in max-w-xl font-display text-4xl leading-[1.1] md:text-6xl">{slide.headline}</h1>
           <p className="hero-in mt-6 max-w-xl text-lg text-white/85" style={d(150)}>{slide.sub}</p>
-          <div className="hero-in mt-9 flex flex-wrap gap-4" style={d(300)}><Button href={routes.simulator}>Simular Minha Locação</Button><Button href="/#poltronas" variant="light">Conhecer as Poltronas</Button></div>
+          <div className="hero-in mt-9 flex flex-wrap gap-4" style={d(300)}><Button href={routes.simulator}>Simular Minha Locação</Button><Button href="/#poltronas" variant="light" className="max-md:bg-navy/70 max-md:backdrop-blur-sm">Conhecer as Poltronas</Button></div>
           <ul className="hero-in mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/85" style={d(450)}>{trust.map(({ i: I, t }) => <li key={t} className="flex items-center gap-2"><I size={18} className="text-gold" />{t}</li>)}</ul>
         </div>
       </div>
