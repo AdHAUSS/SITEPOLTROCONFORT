@@ -12,7 +12,7 @@ export default function ProcedurePage({ slug }: { slug: string }) {
         <a href="/#para-quem-e" className="inline-flex items-center gap-2 text-sm text-ink hover:text-navy"><ArrowLeft size={16} />Para quem é</a>
         <h1 data-reveal className="engraved mt-8 max-w-3xl font-display text-4xl md:text-5xl">{p.headline}</h1>
         <p data-reveal="120" className="mt-5 max-w-2xl text-lg leading-relaxed text-navy/80">{p.intro}</p>
-        <div data-reveal="200" className="mt-10 overflow-hidden rounded-[2rem]"><img src={p.image} alt={p.imageAlt} loading="lazy" className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" /></div>
+        <div data-reveal="200" className="mt-10 overflow-hidden rounded-[2rem]"><img src={p.image} alt={p.imageAlt} loading="lazy" style={{ objectPosition: p.pos }} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" /></div>
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
             {p.paragraphs.map((t, i) => <p key={i} data-reveal={i * 100} className="mb-5 text-lg leading-relaxed text-navy/80">{t}</p>)}
