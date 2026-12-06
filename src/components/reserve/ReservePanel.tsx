@@ -104,6 +104,15 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
               </div>
             </div>
           </div>
+          <div className="mt-8">
+            <H n={3 + off}>Pagamento</H>
+            <div role="group" aria-label="Forma de pagamento" className="flex flex-wrap gap-2">
+              {methods.map(m => <button key={m.id} type="button" aria-pressed={method === m.id} onClick={() => setMethod(m.id)} className={`rounded-full border px-4 py-2 text-sm transition-colors ${method === m.id ? 'border-navy bg-navy text-white' : 'border-navy/30 hover:border-navy'}`}>{m.label}{m.id === 'pix' && <span className="ml-2 text-sm text-gold">{q.pct}% off</span>}</button>)}
+            </div>
+            {method === 'credit' && <select aria-label="Número de parcelas" value={n} onChange={e => setN(Number(e.target.value))} className="mt-3 w-full rounded-full border border-navy/20 bg-white px-5 py-3">{counts.map(k => <option key={k} value={k}>{k}x{q.total !== null ? ` de ${brl((q.total) / k)}` : ''}</option>)}</select>}
+            {method === 'credit' && <p className="mt-2 text-sm text-navy/70">Inclui taxa de parcelamento de {q.pct}%.</p>}
+            {method === 'pix' && <p className="mt-2 text-sm text-navy/70">No Pix você ganha {q.pct}% de desconto.</p>}
+          </div>
         </div>
       </div>
       <div data-reveal data-from="zoom" className="grain-light mt-10 rounded-3xl bg-navy p-6 text-white md:p-8">
@@ -111,22 +120,14 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
         <dl className="mt-3 divide-y divide-white/10 text-sm">
           <div className={row}><dt>{p ? p.name : 'Poltrona'}{q.days && p ? ` · ${q.days} diárias` : ''}</dt><dd>{q.rental !== null ? brl(q.rental) : q.belowMinimum ? `mínimo de ${MIN_RENTAL_DAYS} dias` : p ? 'escolha o período' : 'escolha a poltrona'}</dd></div>
           <div className={row}><dt>Frete{q.band !== null ? ` (faixa ${q.band + 1})` : ''}</dt><dd>{q.freight !== null ? brl(q.freight) : 'informe o CEP'}</dd></div>
-          <div className="flex flex-col gap-1 py-2 sm:flex-row sm:justify-between sm:gap-4"><dt>Entrega</dt><dd className="text-left sm:text-right">{addressOk ? addressLine : q.freight !== null ? 'confirme o endereço' : 'informe o CEP'}</dd></div>
-          {q.sub !== null && <div className={row}><dt>Subtotal</dt><dd>{brl(q.sub)}</dd></div>}
+          {q.adjust !== 0 && <div className={row}><dt>{method === 'pix' ? `Desconto Pix (${q.pct}%)` : `Taxa de parcelamento (${q.pct}%)`}</dt><dd className={method === 'pix' ? 'text-gold' : ''}>{q.adjust < 0 ? '-' : '+'}{brl(Math.abs(q.adjust))}</dd></div>}
         </dl>
-      </div>
-      <div data-reveal className="mt-10">
-        <H n={3 + off}>Pagamento</H>
-        <div role="group" aria-label="Forma de pagamento" className="flex flex-wrap gap-2">
-          {methods.map(m => <button key={m.id} type="button" aria-pressed={method === m.id} onClick={() => setMethod(m.id)} className={`rounded-full border px-4 py-2 text-sm transition-colors ${method === m.id ? 'border-navy bg-navy text-white' : 'border-navy/30 hover:border-navy'}`}>{m.label}{m.id === 'pix' && <span className="ml-2 text-sm text-gold">{q.pct}% off</span>}</button>)}
+        <div className="mt-3 border-t border-gold/40 pt-4 text-center">
+          <span className="block font-display text-xl">Total</span>
+          <strong className="mt-1 block font-display text-3xl text-gold">{q.total !== null ? brl(q.total) : '—'}</strong>
+          {method === 'credit' && q.installment && <p className="mt-1 text-sm text-white/70">{n}x de {brl(q.installment)}</p>}
         </div>
-        {method === 'credit' && <select aria-label="Número de parcelas" value={n} onChange={e => setN(Number(e.target.value))} className="mt-3 w-full rounded-full border border-navy/20 bg-white px-5 py-3">{counts.map(k => <option key={k} value={k}>{k}x{q.total !== null ? ` de ${brl((q.total) / k)}` : ''}</option>)}</select>}
-        {method === 'credit' && <p className="mt-2 text-sm text-navy/70">Inclui taxa de parcelamento de {q.pct}%.</p>}
-        {method === 'pix' && <p className="mt-2 text-sm text-navy/70">No Pix você ganha {q.pct}% de desconto.</p>}
-        {q.adjust !== 0 && <div className="mt-4 flex justify-between gap-4 border-t border-navy/10 pt-4 text-sm"><span>{method === 'pix' ? `Desconto Pix (${q.pct}%)` : `Taxa de parcelamento (${q.pct}%)`}</span><span className="font-semibold text-navy">{q.adjust < 0 ? '-' : '+'}{brl(Math.abs(q.adjust))}</span></div>}
-        <div className="mt-4 flex items-end justify-between border-t border-gold/40 pt-4"><span className="font-display text-xl">Total</span><strong className="font-display text-3xl text-navy">{q.total !== null ? brl(q.total) : '—'}</strong></div>
-        {method === 'credit' && q.installment && <p className="mt-1 text-right text-sm text-navy/70">{n}x de {brl(q.installment)}</p>}
-        <div className="mt-6">{canReserve ? <Button href={ctaHref(msg)}>Reservar pelo WhatsApp</Button> : <p className="text-sm text-navy/70">Complete poltrona, datas, CEP, endereço e número para liberar a reserva. A locação mínima é de {MIN_RENTAL_DAYS} dias.</p>}</div>
+        <div className="mt-6">{canReserve ? <Button href={ctaHref(msg)}>Reservar pelo WhatsApp</Button> : <p className="text-center text-sm text-white/70">Complete poltrona, datas, CEP, endereço e número para liberar a reserva. A locação mínima é de {MIN_RENTAL_DAYS} dias.</p>}</div>
       </div>
     </div>
   )
