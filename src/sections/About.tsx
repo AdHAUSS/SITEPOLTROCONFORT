@@ -23,7 +23,7 @@ export default function About() {
             className="h-auto w-full drop-shadow-[0_20px_24px_rgba(6,28,54,.20)]"
           />
         </div>
-        <div><H2>Muito além da locação de uma poltrona.</H2>
+        <div><H2>Muito Além Da Locação De Uma Poltrona.</H2>
           <p data-reveal="150" data-from="right" className="mt-6 max-w-lg text-lg leading-relaxed text-navy/80">Oferecemos uma solução completa para proporcionar mais praticidade, conforto e tranquilidade durante o período de recuperação. Cuidamos da entrega, instalação e orientação de utilização para que você tenha mais comodidade nesse momento.</p></div>
       </div>
     </Section>

@@ -14,7 +14,7 @@ export const brand = {
 export const nav = [
   { label: 'Início', href: '/' },
   { label: 'Nossas Poltronas', href: '/#poltronas' },
-  { label: 'Como Funciona', href: '/#como-funciona' },
+  { label: 'Como Locar', href: '/#como-funciona' },
   { label: 'Diferenciais', href: '/#diferenciais' },
   { label: 'Dúvidas Frequentes', href: '/#duvidas' },
   { label: 'Contato', href: '/#contato' },

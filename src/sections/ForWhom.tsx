@@ -17,7 +17,7 @@ const items = [
 export default function ForWhom() {
   return (
     <Section id="para-quem-e">
-      <div className="mx-auto max-w-3xl text-center"><H2>Para quem é a PoltroConfort?</H2>
+      <div className="mx-auto max-w-3xl text-center"><H2>Para Quem É A PoltroConfort?</H2>
         <p data-reveal className="mt-6 text-lg leading-relaxed text-navy/80">Se você está em um desses momentos, a poltrona foi feita para você.</p>
       </div>
       <ul className="mt-10 grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-4">
