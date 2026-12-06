@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-// Revela elementos com data-reveal ao entrar na tela, UMA VEZ SÓ.
+// Revela elementos com data-reveal TODA VEZ que entram na tela.
 // O valor do atributo é o atraso em ms (escalonamento).
-// Depois de revelado, o elemento fica visível para sempre: nunca removemos
-// a classe is-in ao sair da tela, e paramos de observar o elemento.
+// Ao sair da tela, a classe is-in é removida: o elemento volta ao estado
+// inicial e anima de novo quando o cliente rolar de volta. Antes era
+// "uma vez só" (unobserve após revelar) e o site ficava estático ao voltar.
 // Sem IntersectionObserver ou com prefers-reduced-motion, a classe
 // reveal-ready nem é aplicada — ou seja, o conteúdo já nasce visível.
 export function useReveal(key?: unknown) {
@@ -12,7 +13,8 @@ export function useReveal(key?: unknown) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.intersectionRatio >= 0.12) {
         e.target.classList.add('is-in')
-        io.unobserve(e.target)
+      } else {
+        e.target.classList.remove('is-in')
       }
     }), { threshold: [0, 0.12], rootMargin: '0px 0px -40px 0px' })
     document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => { el.style.setProperty('--d', `${el.dataset.reveal || 0}ms`); io.observe(el) })
