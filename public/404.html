@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PoltroConfort</title>
+    <!-- Fallback SPA do GitHub Pages (PR #14): uma rota real como
+         /poltronas/compacto não existe como arquivo, então o Pages cai aqui.
+         Guardamos o caminho pedido e voltamos para a base do site; o
+         main.tsx restaura o caminho antes de renderizar, e a rota resolve.
+         Funciona tanto em /SITEPOLTROCONFORT/ (GitHub Pages) quanto na raiz
+         (domínio final poltroconfort.com.br). -->
+    <script>
+      (function () {
+        var base = location.pathname.indexOf('/SITEPOLTROCONFORT/') === 0
+          ? '/SITEPOLTROCONFORT/'
+          : '/';
+        try { sessionStorage.setItem('spa-redirect', location.pathname + location.search + location.hash); } catch (e) {}
+        location.replace(base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
