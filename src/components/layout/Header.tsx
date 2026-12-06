@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, ChevronDown } from 'lucide-react'
 import logo from '../../assets/logo.png'
 import { nav } from '../../config/brand'
 import { routes } from '../../config/routes'
+import { procedures } from '../../data/procedures'
 import Button from '../ui/Button'
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -11,7 +12,7 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-navy/95 backdrop-blur">
       <div className={`mx-auto flex ${scrolled ? 'h-16' : 'h-20'} transition-[height] duration-300 max-w-6xl items-center justify-between gap-3 px-5`}>
-        <a href="#inicio" aria-label="PoltroConfort, início" className="shrink-0"><img src={logo} alt="PoltroConfort" width={589} height={419} className={`${scrolled ? 'h-11' : 'h-14'} w-auto transition-all duration-300`} /></a>
+        <a href="/" aria-label="PoltroConfort, início" className="shrink-0"><img src={logo} alt="PoltroConfort" width={589} height={419} className={`${scrolled ? 'h-11' : 'h-14'} w-auto transition-all duration-300`} /></a>
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
           {nav.map(n => <a key={n.href} href={n.href} className="text-sm text-white transition-colors hover:text-gold">{n.label}</a>)}
           <Button href={routes.simulator}>Simular Locação</Button>
@@ -26,6 +27,15 @@ export default function Header() {
       </div>
       {open && <nav aria-label="Principal" className="flex flex-col gap-1 border-t border-gold/20 bg-navy px-5 pb-6 pt-3 lg:hidden">
         {nav.map(n => <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="py-3 text-white">{n.label}</a>)}
+        {/* Submenu "Para quem é" (PR #14): as 4 páginas de procedimentos ficam
+            agrupadas aqui, e não soltas no menu, para não carregar o hambúrguer. */}
+        <details className="group py-3 text-white">
+          <summary className="flex cursor-pointer list-none items-center justify-between">Para quem é<ChevronDown size={18} className="transition-transform group-open:rotate-180" /></summary>
+          <div className="mt-2 flex flex-col gap-1 border-l border-gold/30 pl-4">
+            <a href="/#para-quem-e" onClick={() => setOpen(false)} className="py-2 text-sm text-white/80">Ver todos</a>
+            {procedures.map(p => <a key={p.slug} href={routes.procedure(p.slug)} onClick={() => setOpen(false)} className="py-2 text-sm text-white/80">{p.menuLabel}</a>)}
+          </div>
+        </details>
       </nav>}
     </header>
   )

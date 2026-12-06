@@ -1,8 +1,26 @@
 import { useEffect, useState } from 'react'
-// Rotas por hash: #/poltronas/<slug>, #/poltronas/<slug>/reserva e #/simular.
-// Âncoras da própria página (#inicio, #poltronas, #como-funciona,
-// #diferenciais, #duvidas, #contato, #reserva) mantêm a rota (null).
-const parse = (h: string, prev: string | null) => { const m = h.match(/^#\/(poltronas\/[\w-]+(?:\/reserva)?|simular)$/); return m ? m[1] : ['#contato', '#reserva'].includes(h) ? prev : null }
+// Rotas reais (PR #14, 6 dez 2026 — sem react-router): /, /simular,
+// /poltronas/<slug>, /poltronas/<slug>/reserva e /para-quem/<slug>.
+// History API + interceptação de cliques internos. O GitHub Pages serve o
+// site em /SITEPOLTROCONFORT/ e o domínio final na raiz — por isso o prefixo
+// da base é removido do pathname antes de interpretar a rota.
+// Âncoras de seção da home (/​#poltronas, /​#duvidas etc.) e âncoras da
+// própria página (#reserva) continuam funcionando, com o mesmo deslocamento
+// único do PR #4 (altura real do header + 12 px; CSS não soma nada).
+const BASE_PREFIX = '/SITEPOLTROCONFORT'
+function stripBase(pathname: string) {
+  if (pathname === BASE_PREFIX) return '/'
+  if (pathname.startsWith(BASE_PREFIX + '/')) return pathname.slice(BASE_PREFIX.length)
+  return pathname
+}
+function clean(path: string) { const p = path.replace(/\/+$/, ''); return p === '' ? '/' : p }
+function current() { return { path: clean(stripBase(location.pathname)), hash: location.hash } }
+// O pushState precisa manter o prefixo da base no GitHub Pages
+// (/SITEPOLTROCONFORT/...): pushState com '/' puro levaria ao domínio raiz.
+function withBase(path: string) {
+  const base = location.pathname.startsWith(BASE_PREFIX) ? BASE_PREFIX : ''
+  return base + path
+}
 // Âncoras — UMA única fonte de deslocamento (4 dez 2026, PR #4).
 // O erro anterior era deslocamento somado: scroll-padding-top no html (4.5rem)
 // + scroll-margin-top na seção (4.5rem) + padding da seção (py-12). O título
@@ -14,54 +32,72 @@ const parse = (h: string, prev: string | null) => { const m = h.match(/^#\/(polt
 export function scrollToAnchor(id: string, behavior: ScrollBehavior = 'smooth') {
   if (id === 'inicio' || id === '') { scrollTo({ top: 0, behavior }); return }
   const el = document.getElementById(id)
-  if (!el) return
+  if (!el) return false
   const headerH = document.querySelector('header')?.getBoundingClientRect().height ?? 72
   const top = el.getBoundingClientRect().top + window.scrollY - headerH - 12
   scrollTo({ top: Math.max(0, top), behavior })
+  return true
+}
+function applyScroll(path: string, hash: string) {
+  const instant = { behavior: 'instant' as ScrollBehavior }
+  if (hash && hash !== '#') {
+    // A seção pode não existir ainda na primeira renderização da rota.
+    setTimeout(() => { if (!scrollToAnchor(hash.slice(1), 'instant')) scrollTo({ top: 0, ...instant }) }, 80)
+    return
+  }
+  if (path.endsWith('/reserva')) { setTimeout(() => scrollToAnchor('reserva', 'instant'), 80); return }
+  scrollTo({ top: 0, ...instant })
 }
 export function useRoute() {
-  const [route, setRoute] = useState<string | null>(() => parse(location.hash, null))
+  const [loc, setLoc] = useState(current)
+  // Voltar/avançar do navegador.
   useEffect(() => {
-    const onHash = () => {
-      setRoute(p => parse(location.hash, p))
-      const h = location.hash
-      if (h.startsWith('#/') || h === '' || h === '#') return
-      scrollToAnchor(h.slice(1), 'smooth')
-    }
-    addEventListener('hashchange', onHash)
-    return () => removeEventListener('hashchange', onHash)
+    const onPop = () => { const c = current(); setLoc(c); applyScroll(c.path, c.hash) }
+    addEventListener('popstate', onPop)
+    return () => removeEventListener('popstate', onPop)
   }, [])
-  // Intercepta cliques em âncoras da página: sem isso o navegador faz o
-  // salto nativo (que somava os deslocamentos) e o useEffect acima nem
-  // dispara quando a rota continua null — era o caso de #duvidas, #poltronas etc.
+  // Intercepta cliques em links internos e âncoras: sem isso o navegador
+  // recarrega a página a cada rota (e o salto nativo das âncoras somava
+  // deslocamentos, como no PR #4). Links externos (http, tel, WhatsApp)
+  // e com target="_blank" passam direto.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null
-      if (!a) return
+      const a = (e.target as HTMLElement).closest('a[href]') as HTMLAnchorElement | null
+      if (!a || a.target === '_blank') return
       const href = a.getAttribute('href') || ''
-      if (href.startsWith('#/') || href === '#') return
+      if (/^(https?:|mailto:|tel:|#)/.test(href) && !href.startsWith('#')) return
+      if (href.startsWith('#')) {
+        // Âncora da própria página (#reserva) ou de seção da home (#poltronas):
+        // se a seção não está nesta página, vai para a home com a âncora.
+        e.preventDefault()
+        const id = href.slice(1)
+        if (id === 'inicio' || id === '') { history.pushState(null, '', withBase('/')); setLoc(current()); scrollTo({ top: 0, behavior: 'smooth' }); return }
+        if (document.getElementById(id)) { history.pushState(null, '', withBase(`/${href}`)); scrollToAnchor(id, 'smooth'); return }
+        history.pushState(null, '', withBase(`/${href}`))
+        setLoc(current())
+        setTimeout(() => scrollToAnchor(id, 'smooth'), 100)
+        return
+      }
+      if (!href.startsWith('/')) return
       e.preventDefault()
-      history.pushState(null, '', href)
-      scrollToAnchor(href.slice(1), 'smooth')
+      history.pushState(null, '', withBase(href))
+      const c = current()
+      setLoc(c)
+      applyScroll(c.path, c.hash)
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
   }, [])
-  // Carregamento direto com âncora na URL (ex. site.com/#duvidas).
+  // Carregamento direto com âncora na URL (ex. site.com/#duvidas) ou com
+  // rota de reserva (ex. site.com/poltronas/compacto/reserva).
   useEffect(() => {
-    const h = location.hash
-    if (h && !h.startsWith('#/')) {
-      const t = setTimeout(() => scrollToAnchor(h.slice(1), 'instant'), 60)
-      return () => clearTimeout(t)
-    }
+    const c = current()
+    if (c.hash || c.path.endsWith('/reserva')) applyScroll(c.path, c.hash)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useEffect(() => {
-    const instant = { behavior: 'instant' as ScrollBehavior }
-    if (route) {
-      if (route.endsWith('/reserva')) scrollToAnchor('reserva', 'instant')
-      else if (!['#contato', '#reserva'].includes(location.hash)) scrollTo({ top: 0, ...instant })
-    }
-  }, [route])
-  const parts = route?.split('/') ?? []
-  return { key: route ?? 'home', page: route === 'simular' ? 'simulator' : parts[0] === 'poltronas' ? 'model' : 'home', slug: parts[1] ?? null }
+  const parts = loc.path.split('/').filter(Boolean)
+  const page = loc.path === '/simular' ? 'simulator'
+    : parts[0] === 'poltronas' ? 'model'
+    : parts[0] === 'para-quem' ? 'procedure' : 'home'
+  return { key: loc.path + loc.hash, page, slug: parts[1] ?? null, reserve: loc.path.endsWith('/reserva') }
 }

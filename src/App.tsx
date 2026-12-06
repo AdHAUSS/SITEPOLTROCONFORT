@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useReveal, useParallax } from './lib/useReveal'
 import { useRoute } from './lib/useRoute'
 import { products } from './data/products'
+import { procedures } from './data/procedures'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import FloatingWhatsApp from './components/layout/FloatingWhatsApp'
@@ -16,11 +17,17 @@ import Faq from './sections/Faq'
 import FinalCta from './sections/FinalCta'
 import ModelPage from './pages/ModelPage'
 import SimulatorPage from './pages/SimulatorPage'
+import ProcedurePage from './pages/ProcedurePage'
 const HOME_TITLE = document.title
 export default function App() {
   const { key, page, slug } = useRoute()
   useReveal(key)
   useParallax()
-  useEffect(() => { const p = products.find(x => x.slug === slug); document.title = page === 'simulator' ? 'Simular locação | PoltroConfort' : p ? `${p.name} | PoltroConfort` : HOME_TITLE }, [slug, page])
-  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : <><Hero /><About /><ForWhom /><Catalog /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</main><Footer /><FloatingWhatsApp /></>)
+  useEffect(() => {
+    if (page === 'simulator') { document.title = 'Simular locação | PoltroConfort'; return }
+    if (page === 'model') { const p = products.find(x => x.slug === slug); document.title = p ? `${p.name} | PoltroConfort` : HOME_TITLE; return }
+    if (page === 'procedure') { const pr = procedures.find(x => x.slug === slug); document.title = pr ? `${pr.title} | PoltroConfort` : HOME_TITLE; return }
+    document.title = HOME_TITLE
+  }, [slug, page])
+  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : page === 'procedure' && slug ? <ProcedurePage key={slug} slug={slug} /> : <><Hero /><About /><ForWhom /><Catalog /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</main><Footer /><FloatingWhatsApp /></>)
 }

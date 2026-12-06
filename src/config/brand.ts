@@ -12,10 +12,10 @@ export const brand = {
   email: '',
 }
 export const nav = [
-  { label: 'Início', href: '#inicio' },
-  { label: 'Nossas Poltronas', href: '#poltronas' },
-  { label: 'Como Funciona', href: '#como-funciona' },
-  { label: 'Diferenciais', href: '#diferenciais' },
-  { label: 'Dúvidas Frequentes', href: '#duvidas' },
-  { label: 'Contato', href: '#contato' },
+  { label: 'Início', href: '/' },
+  { label: 'Nossas Poltronas', href: '/#poltronas' },
+  { label: 'Como Funciona', href: '/#como-funciona' },
+  { label: 'Diferenciais', href: '/#diferenciais' },
+  { label: 'Dúvidas Frequentes', href: '/#duvidas' },
+  { label: 'Contato', href: '/#contato' },
 ]

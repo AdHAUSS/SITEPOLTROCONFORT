@@ -9,12 +9,12 @@ import { brl } from '../lib/quote'
 export default function ModelPage({ slug }: { slug: string }) {
   const p = products.find(x => x.slug === slug)
   const [active, setActive] = useState(0)
-  if (!p) return <section className="px-5 pb-24 pt-32 text-center"><p>Modelo não encontrado.</p><a href="#poltronas" className="underline">Ver todas as poltronas</a></section>
+  if (!p) return <section className="px-5 pb-24 pt-32 text-center"><p>Modelo não encontrado.</p><a href="/#poltronas" className="underline">Ver todas as poltronas</a></section>
   const img = images.productFit === 'cover' ? 'object-cover' : 'object-contain p-6'
   return (
     <section className="pb-24 pt-28 md:pt-32">
       <div className="mx-auto max-w-6xl px-5">
-        <a href="#poltronas" className="inline-flex items-center gap-2 text-sm text-ink hover:text-navy"><ArrowLeft size={16} />Todas as poltronas</a>
+        <a href="/#poltronas" className="inline-flex items-center gap-2 text-sm text-ink hover:text-navy"><ArrowLeft size={16} />Todas as poltronas</a>
         <div className="mt-8 grid gap-12 lg:grid-cols-2">
           <div data-reveal data-from="left">
             <div className="aspect-[3/4] overflow-hidden rounded-[2rem] bg-white/70"><img src={p.gallery[active]} alt={`${p.name}, foto ${active + 1}`} className={`h-full w-full ${img}`} /></div>
