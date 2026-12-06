@@ -4,7 +4,7 @@ import { faq } from '../data/faq'
 export default function Faq() {
   return (
     <Section id="duvidas">
-      <div className="mx-auto max-w-3xl"><H2>Dúvidas frequentes</H2>
+      <div className="mx-auto max-w-3xl"><H2>Dúvidas Frequentes</H2>
         <div data-reveal className="mt-10 space-y-3">
           {faq.map(f => (
             <details key={f.q} className="group rounded-2xl bg-white px-6 py-5">

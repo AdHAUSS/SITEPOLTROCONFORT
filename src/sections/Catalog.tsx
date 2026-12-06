@@ -9,7 +9,7 @@ export default function Catalog() {
   const fit = images.productFit === 'cover' ? 'object-cover' : 'object-contain p-6'
   return (
     <Section id="poltronas">
-      <H2>Nossas poltronas</H2>
+      <H2>Nossas Poltronas</H2>
       <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {products.map((p, i) => (
           <div key={p.slug} data-reveal={i * 120} className="h-full"><article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white transition duration-300 hover:-translate-y-1.5 shadow-[0_8px_24px_rgba(6,28,54,.06)] hover:shadow-[0_16px_36px_rgba(6,28,54,.14)]">

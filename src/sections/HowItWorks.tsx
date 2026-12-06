@@ -4,7 +4,7 @@ const steps = ['Escolha sua poltrona.', 'Simule sua locação.', 'Receba e tenha
 export default function HowItWorks() {
   return (
     <Section id="como-funciona">
-      <H2>Como funciona</H2>
+      <H2>Como Locar</H2>
       <div data-reveal className="tl relative mt-14">
         <span aria-hidden className="absolute bottom-7 left-7 top-7 w-px bg-navy/15 md:hidden" />
         <span aria-hidden className="tl-y absolute bottom-7 left-7 top-7 w-px bg-gold md:hidden" />

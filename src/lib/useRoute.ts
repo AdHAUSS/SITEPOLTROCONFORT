@@ -38,15 +38,18 @@ export function scrollToAnchor(id: string, behavior: ScrollBehavior = 'smooth') 
   scrollTo({ top: Math.max(0, top), behavior })
   return true
 }
-function applyScroll(path: string, hash: string) {
-  const instant = { behavior: 'instant' as ScrollBehavior }
+function applyScroll(path: string, hash: string, behavior: ScrollBehavior = 'instant') {
   if (hash && hash !== '#') {
     // A seção pode não existir ainda na primeira renderização da rota.
-    setTimeout(() => { if (!scrollToAnchor(hash.slice(1), 'instant')) scrollTo({ top: 0, ...instant }) }, 80)
+    // PR #19: o comportamento vem de quem chamou — 'smooth' no clique do
+    // menu (o menu usa hrefs /#secao, que caem aqui), 'instant' no
+    // carregamento direto e no voltar/avançar. Antes era sempre 'instant',
+    // por isso o clique no menu pulava direto para a seção, sem animação.
+    setTimeout(() => { if (!scrollToAnchor(hash.slice(1), behavior)) scrollTo({ top: 0, behavior }) }, 80)
     return
   }
-  if (path.endsWith('/reserva')) { setTimeout(() => scrollToAnchor('reserva', 'instant'), 80); return }
-  scrollTo({ top: 0, ...instant })
+  if (path.endsWith('/reserva')) { setTimeout(() => scrollToAnchor('reserva', behavior), 80); return }
+  scrollTo({ top: 0, behavior })
 }
 export function useRoute() {
   const [loc, setLoc] = useState(current)
@@ -83,7 +86,9 @@ export function useRoute() {
       history.pushState(null, '', withBase(href))
       const c = current()
       setLoc(c)
-      applyScroll(c.path, c.hash)
+      // Clique no menu (/#secao) ou no logo (/): rola com animação suave.
+      // Carregamento direto e voltar/avançar continuam instantâneos.
+      applyScroll(c.path, c.hash, 'smooth')
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
