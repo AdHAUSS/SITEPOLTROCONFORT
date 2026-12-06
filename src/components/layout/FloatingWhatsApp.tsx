@@ -5,7 +5,7 @@ import { ctaHref } from '../../lib/whatsapp'
 export default function FloatingWhatsApp() {
   return (
     <a
-      href={ctaHref('Olá! Quero falar sobre a locação de uma poltrona pós-cirúrgica.')}
+      href={ctaHref('Olá, vim pelo site! Quero falar com um especialista.')}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
