@@ -27,7 +27,7 @@ export default function RangeCalendar({ start, end, onChange, onShortRange }: { 
         <strong className="font-display text-lg">{MONTHS[view.getMonth()]} {view.getFullYear()}</strong>
         <button type="button" aria-label="Próximo mês" onClick={() => nav(1)} className="grid h-12 w-12 place-items-center rounded-full hover:bg-sand"><ChevronRight size={20} /></button>
       </div>
-      <div className="grid grid-cols-7 gap-y-1 text-center text-sm">
+      <div className="grid grid-cols-7 gap-1 text-center text-sm sm:gap-2">
         {WD.map((w, i) => <span key={i} className="py-1 text-sm text-navy/70">{w}</span>)}
         {cells.map((d, i) => {
           if (!d) return <span key={i} />
@@ -40,7 +40,7 @@ export default function RangeCalendar({ start, end, onChange, onShortRange }: { 
           const disabled = past || tooShort
           const label = d.toLocaleDateString('pt-BR', { dateStyle: 'full' }) + (tooShort ? ` (abaixo da locação mínima de ${MIN_RENTAL_DAYS} dias)` : '')
           return <button key={i} type="button" disabled={disabled} aria-pressed={!!edge} aria-label={label} onClick={() => pick(d)}
-            className={`mx-auto grid h-12 w-12 place-items-center rounded-full text-base transition-colors ${edge ? 'bg-navy text-white' : mid ? 'bg-gold/30' : 'hover:bg-sand'} ${past || tooShort ? 'text-navy/30' : ''}`}>{d.getDate()}</button>
+            className={`mx-auto grid h-9 w-9 place-items-center rounded-full text-sm transition-colors sm:h-11 sm:w-11 sm:text-base ${edge ? 'bg-navy text-white' : mid ? 'bg-gold/30' : 'hover:bg-sand'} ${past || tooShort ? 'text-navy/30' : ''}`}>{d.getDate()}</button>
         })}
       </div>
       <p className="mt-3 text-sm text-navy/70">Locação mínima de {MIN_RENTAL_DAYS} dias.</p>
