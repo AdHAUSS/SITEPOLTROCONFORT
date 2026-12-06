@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Check } from 'lucide-react'
 import RangeCalendar from '../ui/RangeCalendar'
 import Button from '../ui/Button'
 import { commercial as c, MIN_RENTAL_DAYS } from '../../config/commercial'
@@ -65,7 +66,7 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
   return (
     <div className="rounded-[2rem] border border-navy/10 bg-white/70 p-6 md:p-10">
       <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="engraved font-display text-3xl">{title}</h2>{c.placeholder && <span className="rounded-full bg-sand px-3 py-1 text-sm text-ink">Valores fictícios, apenas demonstração</span>}</div>
-      {models.length > 1 && <div data-reveal className="mt-8"><H n={1}>Escolha a poltrona</H><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{models.map(m => <button key={m.slug} type="button" aria-pressed={sel === m.slug} onClick={() => setSel(m.slug)} className={`flex items-center gap-4 rounded-2xl border p-3 text-left transition ${sel === m.slug ? 'border-gold bg-white shadow-md' : 'border-navy/15 bg-white/50 hover:border-navy/40'}`}><img src={m.gallery[0]} alt="" className="h-16 w-20 rounded-xl bg-sand/60 object-cover" /><span><strong className="block font-display text-lg">{m.name}</strong><span className="text-sm text-navy/70">{brl(c.dailyRate[m.slug] ?? 0)} por dia</span></span></button>)}</div></div>}
+      {models.length > 1 && <div data-reveal className="mt-8"><H n={1}>Escolha a poltrona</H><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{models.map(m => <button key={m.slug} type="button" aria-pressed={sel === m.slug} onClick={() => setSel(m.slug)} className={`relative flex items-center gap-4 rounded-2xl border p-3 text-left transition ${sel === m.slug ? 'border-gold bg-white shadow-lg ring-2 ring-gold' : 'border-navy/15 bg-white/50 hover:border-navy/40'}`}>{sel === m.slug && <span aria-hidden className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-gold text-navy shadow-md"><Check size={16} strokeWidth={3} /></span>}<img src={m.gallery[0]} alt="" className="h-16 w-20 rounded-xl bg-sand/60 object-cover" /><span><strong className="block font-display text-lg">{m.name}</strong><span className="text-sm text-navy/70">{brl(c.dailyRate[m.slug] ?? 0)} por dia</span></span></button>)}</div></div>}
       <div className="mt-8 grid gap-10 lg:grid-cols-2">
         <div data-reveal data-from="left" className="flex flex-col">
           <H n={1 + off}>Período da locação</H>
