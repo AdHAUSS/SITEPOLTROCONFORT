@@ -41,7 +41,7 @@ export default function Reviews() {
         + de <strong className="font-display text-2xl text-navy">{clients}</strong> clientes atendidos em <strong className="font-display text-2xl text-navy">{cities}</strong> cidades da Grande São Paulo.
       </p>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {list.map(r => <blockquote key={r.name + r.date} data-reveal className={`rounded-3xl bg-white/60 p-7 ${reviews.length ? 'border border-navy/10' : 'border border-dashed border-sky'}`}><p className="text-navy/80">{r.text}</p><footer className="mt-4 text-sm font-semibold">{r.name}{r.date ? <span className="mt-1 block text-xs font-normal text-navy/60">{r.date}</span> : null}</footer></blockquote>)}
+        {list.map(r => <blockquote key={r.name + r.date} data-reveal className={`rounded-3xl bg-white/60 p-7 shadow-[0_10px_30px_rgba(6,28,54,.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(6,28,54,.14)] ${reviews.length ? 'border border-navy/10' : 'border border-dashed border-sky'}`}><p className="text-navy/80">{r.text}</p><footer className="mt-4 text-sm font-semibold">{r.name}{r.date ? <span className="mt-1 block text-xs font-normal text-navy/60">{r.date}</span> : null}</footer></blockquote>)}
       </div>
     </Section>
   )
