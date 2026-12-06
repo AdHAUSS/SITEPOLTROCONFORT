@@ -36,10 +36,16 @@ export default function Hero() {
             <source media="(min-width: 768px)" srcSet={s.src} />
             <img src={s.mobileSrc} alt="" fetchPriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} style={{ objectPosition: s.pos }} className={`h-full w-full object-cover ${s.flip ? '-scale-x-100' : ''}`} />
           </picture>
-          {/* Gradiente azul da marca: forte à esquerda (texto), transparente à direita (foto) */}
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#061c36] via-[#061c36]/85 to-[#061c36]/15 md:via-[#061c36]/70 md:to-[#061c36]/5" />
-          {/* Sombra suave na base no celular, para as bolinhas e as setas lerem bem sobre a foto clara */}
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#061c36]/60 to-transparent md:hidden" />
+          {/* PR #15 — gradiente vertical no celular: o gradiente lateral do
+              desktop cobria a foto inteira no celular (o texto ocupa quase
+              toda a largura) e a pessoa ficava escondida atrás do azul.
+              No celular, escuro só no topo (atrás do título e do subtítulo),
+              transparente no meio (pessoa e poltrona limpas) e sombra suave
+              na base (itens de confiança e controles). No computador o
+              gradiente lateral continua igual. */}
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(6,28,54,0.92),rgba(6,28,54,0.5)_38%,rgba(6,28,54,0)_62%,rgba(6,28,54,0.55))] md:hidden" />
+          {/* Gradiente azul da marca no desktop: forte à esquerda (texto), transparente à direita (foto) */}
+          <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-[#061c36] via-[#061c36]/70 to-[#061c36]/5 md:block" />
         </div>
       ))}
       {/* Altura fixa no desktop (760 px): antes a altura era empurrada pelo
