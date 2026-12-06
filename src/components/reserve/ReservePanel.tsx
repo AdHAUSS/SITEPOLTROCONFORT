@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import RangeCalendar from '../ui/RangeCalendar'
 import Button from '../ui/Button'
 import { commercial as c, MIN_RENTAL_DAYS } from '../../config/commercial'
@@ -7,6 +7,11 @@ import { ctaHref } from '../../lib/whatsapp'
 import type { Product } from '../../data/products'
 const methods: { id: Method; label: string }[] = [{ id: 'pix', label: 'Pix' }, { id: 'debit', label: 'Débito à vista' }, { id: 'credit', label: 'Crédito parcelado' }]
 const H = ({ n, children }: { n: number; children: string }) => <h3 className="mb-3 flex items-center gap-3 font-display text-xl"><span className="grid h-7 w-7 place-items-center rounded-full bg-navy text-sm text-white">{n}</span>{children}</h3>
+// Busca o endereço no ViaCEP (API pública e gratuita, sem chave): o CEP
+// digitado é enviado ao viacep.com.br só para completar o endereço.
+type ViaCepAddr = { street: string; district: string; city: string; state: string }
+type AddrState = 'idle' | 'loading' | 'ok' | 'notfound' | 'error'
+const inputCls = 'mt-1 w-full rounded-full border border-navy/20 bg-white px-5 py-3 outline-none focus:border-gold'
 export default function ReservePanel({ models, title = 'Reserve este modelo' }: { models: Product[]; title?: string }) {
   const [sel, setSel] = useState<string | null>(models.length === 1 ? models[0].slug : null)
   const off = models.length > 1 ? 1 : 0
@@ -14,10 +19,39 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
   const [start, setStart] = useState<Date | null>(null), [end, setEnd] = useState<Date | null>(null)
   const [cep, setCep] = useState(''), [method, setMethod] = useState<Method>('pix'), [n, setN] = useState(c.payment.minInstallments)
   const [shortNotice, setShortNotice] = useState(false)
+  const [num, setNum] = useState(''), [comp, setComp] = useState('')
+  const [addr, setAddr] = useState<ViaCepAddr | null>(null)
+  const [addrState, setAddrState] = useState<AddrState>('idle')
+  const [manual, setManual] = useState({ street: '', district: '', city: '' })
+  const cepDigits = cep.replace(/\D/g, '')
+  useEffect(() => {
+    if (cepDigits.length !== 8) { setAddr(null); setAddrState('idle'); return }
+    let cancelled = false
+    setAddrState('loading')
+    fetch(`https://viacep.com.br/ws/${cepDigits}/json/`)
+      .then(r => r.json())
+      .then((d) => {
+        if (cancelled) return
+        if (!d || d.erro) { setAddr(null); setAddrState('notfound') } else {
+          setAddr({ street: d.logradouro ?? '', district: d.bairro ?? '', city: d.localidade ?? '', state: d.uf ?? '' })
+          setAddrState('ok')
+        }
+      })
+      .catch(() => { if (!cancelled) { setAddr(null); setAddrState('error') } })
+    return () => { cancelled = true }
+  }, [cepDigits])
   const q = buildQuote({ slug: sel ?? '', start, end, cep, method, installments: n })
   const counts = Array.from({ length: c.payment.maxInstallments - c.payment.minInstallments + 1 }, (_, i) => c.payment.minInstallments + i)
   const payTxt = method === 'pix' ? `Pix (desconto de ${q.pct}%)` : method === 'debit' ? 'Débito à vista' : `Crédito em ${n}x${q.installment ? ` de ${brl(q.installment)}` : ''}`
-  const msg = q.total === null ? '' : [`Olá! Quero reservar a poltrona ${p?.name}.`, `Período: ${fmtDate(start!)} a ${fmtDate(end!)} (${q.days} dias)`, `CEP de entrega: ${fmtCep(cep)} (aprox. ${q.km} km do centro de SP)`, `Diárias: ${q.days} x ${brl(q.daily)} = ${brl(q.rental!)}`, `Frete: ${brl(q.freight!)}`, `Pagamento: ${payTxt}`, `Total: ${brl(q.total)}`].join('\n')
+  // Endereço final: ViaCEP quando achou; campos digitados quando não achou
+  // (ou quando o CEP não tem rua cadastrada no ViaCEP).
+  const street = addrState === 'ok' ? (addr?.street || manual.street) : manual.street
+  const district = addrState === 'ok' ? (addr?.district || manual.district) : manual.district
+  const city = addrState === 'ok' ? (addr && addr.city ? `${addr.city}${addr.state ? ` - ${addr.state}` : ''}` : manual.city) : manual.city
+  const addressOk = street.trim() !== '' && district.trim() !== '' && city.trim() !== ''
+  const canReserve = q.total !== null && num.trim() !== '' && addressOk
+  const addressLine = addressOk ? `${street.trim()}, ${num.trim()}${comp.trim() ? ` - ${comp.trim()}` : ''} — ${district.trim()}, ${city.trim()}` : ''
+  const msg = q.total === null ? '' : [`Olá! Quero reservar a poltrona ${p?.name}.`, `Período: ${fmtDate(start!)} a ${fmtDate(end!)} (${q.days} dias)`, `Entrega: ${addressLine} — CEP ${fmtCep(cep)} (aprox. ${q.km} km do centro de SP)`, `Diárias: ${q.days} x ${brl(q.daily)} = ${brl(q.rental!)}`, `Frete: ${brl(q.freight!)}`, `Pagamento: ${payTxt}`, `Total: ${brl(q.total)}`].join('\n')
   const row = 'flex justify-between gap-4 py-2'
   return (
     <div className="rounded-[2rem] border border-navy/10 bg-white/70 p-6 md:p-10">
@@ -35,8 +69,40 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
           <div>
             <H n={2 + off}>Entrega</H>
             <label htmlFor="cep" className="text-sm text-navy/70">CEP do endereço de entrega</label>
-            <input id="cep" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" value={fmtCep(cep)} onChange={e => setCep(e.target.value)} className="mt-1 w-full rounded-full border border-navy/20 bg-white px-5 py-3 outline-none focus:border-gold" />
+            <input id="cep" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" value={fmtCep(cep)} onChange={e => { setCep(e.target.value); setManual({ street: '', district: '', city: '' }) }} className={inputCls} />
             <p className="mt-2 text-sm text-navy/70" aria-live="polite">{q.outOfArea ? 'CEP fora da área de atendimento (São Paulo e região).' : q.freight !== null ? `Cerca de ${q.km} km do ${c.shipping.origin}. Frete: ${brl(q.freight)}.` : 'Informe o CEP para calcular o frete.'}</p>
+            {addrState === 'loading' && <p className="mt-2 text-sm text-navy/70" aria-live="polite">Buscando endereço…</p>}
+            {addrState === 'ok' && addr && (
+              <div className="mt-3 rounded-2xl border border-navy/10 bg-white p-4 text-sm" aria-live="polite">
+                <p className="font-semibold text-navy">Confira o endereço</p>
+                <dl className="mt-2 space-y-1 text-navy/80">
+                  <div className="flex gap-2"><dt className="w-14 shrink-0 text-navy/60">Rua</dt><dd className="min-w-0 flex-1">{addr.street || <input aria-label="Rua" placeholder="Digite a rua" value={manual.street} onChange={e => setManual({ ...manual, street: e.target.value })} className="w-full rounded-full border border-navy/20 px-3 py-1 outline-none focus:border-gold" />}</dd></div>
+                  <div className="flex gap-2"><dt className="w-14 shrink-0 text-navy/60">Bairro</dt><dd className="min-w-0 flex-1">{addr.district || <input aria-label="Bairro" placeholder="Digite o bairro" value={manual.district} onChange={e => setManual({ ...manual, district: e.target.value })} className="w-full rounded-full border border-navy/20 px-3 py-1 outline-none focus:border-gold" />}</dd></div>
+                  <div className="flex gap-2"><dt className="w-14 shrink-0 text-navy/60">Cidade</dt><dd className="min-w-0 flex-1">{addr.city ? `${addr.city}${addr.state ? ` - ${addr.state}` : ''}` : <input aria-label="Cidade e UF" placeholder="Cidade - UF" value={manual.city} onChange={e => setManual({ ...manual, city: e.target.value })} className="w-full rounded-full border border-navy/20 px-3 py-1 outline-none focus:border-gold" />}</dd></div>
+                </dl>
+              </div>
+            )}
+            {(addrState === 'notfound' || addrState === 'error') && (
+              <div className="mt-3 rounded-2xl border border-navy/10 bg-white p-4 text-sm" aria-live="polite">
+                <p className="font-semibold text-navy">Não encontramos esse CEP. Confira o número digitado ou complete o endereço abaixo.</p>
+                <label htmlFor="m-street" className="mt-3 block text-navy/70">Rua</label>
+                <input id="m-street" placeholder="Rua" value={manual.street} onChange={e => setManual({ ...manual, street: e.target.value })} className={inputCls} />
+                <label htmlFor="m-district" className="mt-3 block text-navy/70">Bairro</label>
+                <input id="m-district" placeholder="Bairro" value={manual.district} onChange={e => setManual({ ...manual, district: e.target.value })} className={inputCls} />
+                <label htmlFor="m-city" className="mt-3 block text-navy/70">Cidade - UF</label>
+                <input id="m-city" placeholder="Cidade - UF" value={manual.city} onChange={e => setManual({ ...manual, city: e.target.value })} className={inputCls} />
+              </div>
+            )}
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="num" className="text-sm text-navy/70">Número da casa</label>
+                <input id="num" autoComplete="address-line2" placeholder="123" value={num} onChange={e => setNum(e.target.value)} className={inputCls} />
+              </div>
+              <div>
+                <label htmlFor="comp" className="text-sm text-navy/70">Complemento (opcional)</label>
+                <input id="comp" placeholder="Apto, bloco, casa" value={comp} onChange={e => setComp(e.target.value)} className={inputCls} />
+              </div>
+            </div>
           </div>
           <div>
             <H n={3 + off}>Pagamento</H>
@@ -45,7 +111,7 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
             </div>
             {method === 'credit' && <select aria-label="Número de parcelas" value={n} onChange={e => setN(Number(e.target.value))} className="mt-3 w-full rounded-full border border-navy/20 bg-white px-5 py-3">{counts.map(k => <option key={k} value={k}>{k}x{q.total !== null ? ` de ${brl((q.total) / k)}` : ''}</option>)}</select>}
             {method === 'credit' && <p className="mt-2 text-sm text-navy/70">Inclui taxa de parcelamento de {q.pct}%.</p>}
-            {method === 'pix' && <p className="mt-2 text-sm text-navy/70">No Pix você ganha {q.pct}% de desconto, o mesmo valor da taxa do parcelamento.</p>}
+            {method === 'pix' && <p className="mt-2 text-sm text-navy/70">No Pix você ganha {q.pct}% de desconto.</p>}
           </div>
         </div>
       </div>
@@ -54,11 +120,12 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
         <dl className="mt-3 divide-y divide-white/10 text-sm">
           <div className={row}><dt>{p ? p.name : 'Poltrona'}{q.days && p ? `: ${q.days} × ${brl(q.daily)}` : ''}</dt><dd>{q.rental !== null ? brl(q.rental) : q.belowMinimum ? `mínimo de ${MIN_RENTAL_DAYS} dias` : p ? 'escolha o período' : 'escolha a poltrona'}</dd></div>
           <div className={row}><dt>Frete{q.band !== null ? ` (faixa ${q.band + 1}, a cada ${c.shipping.stepKm} km)` : ''}</dt><dd>{q.freight !== null ? brl(q.freight) : 'informe o CEP'}</dd></div>
+          <div className={row}><dt>Entrega</dt><dd className="text-right">{addressOk ? addressLine : q.freight !== null ? 'confirme o endereço' : 'informe o CEP'}</dd></div>
           {q.adjust !== 0 && <div className={row}><dt>{method === 'pix' ? `Desconto Pix (${q.pct}%)` : `Taxa de parcelamento (${q.pct}%)`}</dt><dd className={method === 'pix' ? 'text-gold' : ''}>{q.adjust < 0 ? '-' : '+'}{brl(Math.abs(q.adjust))}</dd></div>}
         </dl>
         <div className="mt-3 flex items-end justify-between border-t border-gold/40 pt-4"><span>Total</span><strong className="font-display text-3xl text-gold">{q.total !== null ? brl(q.total) : '—'}</strong></div>
         {method === 'credit' && q.installment && <p className="mt-1 text-right text-sm text-white/70">{n}x de {brl(q.installment)}</p>}
-        <div className="mt-6">{q.total !== null ? <Button href={ctaHref(msg)}>Reservar pelo WhatsApp</Button> : <p className="text-sm text-white/70">Complete poltrona, datas e CEP para liberar a reserva. A locação mínima é de {MIN_RENTAL_DAYS} dias.</p>}</div>
+        <div className="mt-6">{canReserve ? <Button href={ctaHref(msg)}>Reservar pelo WhatsApp</Button> : <p className="text-sm text-white/70">Complete poltrona, datas, CEP, endereço e número para liberar a reserva. A locação mínima é de {MIN_RENTAL_DAYS} dias.</p>}</div>
       </div>
     </div>
   )
