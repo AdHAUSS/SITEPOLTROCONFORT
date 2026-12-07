@@ -24,7 +24,7 @@ export default function About() {
           />
         </div>
         <div><H2>Muito Além Da Locação De Uma Poltrona.</H2>
-          <p data-reveal="150" data-from="right" className="mt-6 max-w-lg text-lg leading-relaxed text-navy/80">Oferecemos uma solução completa para proporcionar mais praticidade, conforto e tranquilidade durante o período de recuperação. Cuidamos da entrega, instalação e orientação de utilização para que você tenha mais comodidade nesse momento.</p></div>
+          <p data-reveal="100" data-from="right" className="mt-6 max-w-lg text-lg leading-relaxed text-navy/80">Oferecemos uma solução completa para proporcionar mais praticidade, conforto e tranquilidade durante o período de recuperação. Cuidamos da entrega, instalação e orientação de utilização para que você tenha mais comodidade nesse momento.</p></div>
       </div>
     </Section>
   )

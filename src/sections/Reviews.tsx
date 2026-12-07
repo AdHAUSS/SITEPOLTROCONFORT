@@ -12,7 +12,7 @@ function useCountUp(target: number, started: boolean) {
     let raf = 0
     const t0 = performance.now()
     const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / 1200)
+      const p = Math.min(1, (t - t0) / 800)
       setValue(Math.round(target * (1 - Math.pow(1 - p, 3))))
       if (p < 1) raf = requestAnimationFrame(tick)
     }

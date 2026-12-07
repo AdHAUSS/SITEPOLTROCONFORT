@@ -22,7 +22,7 @@ export default function ForWhom() {
       </div>
       <ul className="mt-10 grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-4">
         {items.map(({ i: I, t, d, slug }, idx) => (
-          <li key={t} data-reveal={idx * 100} className="flex h-full min-h-[180px] flex-col rounded-[2rem] bg-white p-6 shadow-[0_16px_32px_rgba(6,28,54,.08)]">
+          <li key={t} data-reveal={idx * 60} className="flex h-full min-h-[180px] flex-col rounded-[2rem] bg-white p-6 shadow-[0_16px_32px_rgba(6,28,54,.08)]">
             <I size={28} className="text-navy" />
             <strong className="mt-4 block text-lg leading-snug">{t}</strong>
             <span className="mt-2 block text-navy/80">{d}</span>
