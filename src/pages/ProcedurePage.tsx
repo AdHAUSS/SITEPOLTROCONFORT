@@ -30,7 +30,7 @@ export default function ProcedurePage({ slug }: { slug: string }) {
           <aside>
             <div data-reveal className="rounded-[2rem] bg-navy p-7 text-white">
               <h2 className="font-display text-2xl">Simule sua locação</h2>
-              <p className="mt-3 text-white/80">Escolha o modelo, o período e o endereço de entrega. O período mínimo é de 5 dias.</p>
+              <p className="mt-3 text-white/80">Escolha o modelo, o período e o endereço de entrega. O período mínimo é de 7 dias.</p>
               <div className="mt-6"><Button href={routes.simulator}>Simular Minha Locação</Button></div>
             </div>
             <div data-reveal="120" className="mt-8">
