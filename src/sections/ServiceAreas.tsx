@@ -21,7 +21,7 @@ export default function ServiceAreas() {
       <p data-reveal className="mt-6 max-w-2xl text-lg leading-relaxed text-navy/80">Entregamos, instalamos e orientamos o uso da poltrona em toda a nossa área de atendimento. O valor do frete é calculado pelo nosso operador ao confirmar a reserva.</p>
       <ul className="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {areas.map(({ t, d }, idx) => (
-          <li key={t} data-reveal={idx * 80} className="flex h-full items-center gap-4 rounded-[2rem] bg-white p-6 shadow-[0_16px_32px_rgba(6,28,54,.08)]">
+          <li key={t} data-reveal={idx * 50} className="flex h-full items-center gap-4 rounded-[2rem] bg-white p-6 shadow-[0_16px_32px_rgba(6,28,54,.08)]">
             <MapPin size={28} className="shrink-0 text-gold" />
             <span><strong className="block text-lg leading-snug">{t}</strong>{d && <span className="mt-1 block text-sm text-navy/70">{d}</span>}</span>
           </li>
