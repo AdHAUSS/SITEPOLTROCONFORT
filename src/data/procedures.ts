@@ -53,6 +53,7 @@ export const procedures: Procedure[] = [
       { icon: 'armchair', title: 'Por que a posição importa', text: 'Tronco elevado entre 30° e 45° e joelhos levemente flexionados aliviam a tensão na cicatriz. Pernas elevadas favorecem o retorno venoso e ajudam contra o inchaço.' },
       { icon: 'arrowUp', title: 'O momento mais difícil é levantar', text: 'O sistema LIFT inclina o assento para a frente e deixa a pessoa quase em pé, sem forçar abdômen, braços ou pernas. A elevação gradual dá tempo para a pressão se ajustar.' },
       { icon: 'home', title: 'Um lugar só para a recuperação', text: 'Posição mantida sem pilha de travesseiros. Descanso, refeição e visitas no mesmo lugar — e independência sem depender de alguém para cada levante.' },
+      { icon: 'moon', title: 'Descanso sem ir para a cama', text: 'Dá para reclinar e cochilar durante o dia sem precisar deitar e levantar da cama várias vezes.' },
     ],
     faq: [
       { q: 'Qual é o período mínimo de locação?', a: minDays },
@@ -84,8 +85,8 @@ export const procedures: Procedure[] = [
       { q: 'A entrega e a instalação estão incluídas?', a: 'Sim. A entrega, a instalação e a orientação de uso fazem parte da locação, em São Paulo capital e região.' },
       { q: 'Como escolho o tamanho da poltrona?', a: 'A diferença entre os modelos é o tamanho — escolha o que cabe no seu espaço e no seu corpo. Veja os 4 modelos no catálogo e simule a locação.' },
     ],
-    image: images.heroSlides[1].src,
-    imageAlt: 'Idoso sorrindo ao se levantar da poltrona com o sistema LIFT',
+    image: images.ortopedia.src,
+    imageAlt: images.ortopedia.alt,
     pos: '30% 0%',
   },
   {
@@ -100,6 +101,7 @@ export const procedures: Procedure[] = [
       { icon: 'baby', title: 'Amamentar sem curvar a coluna', text: 'Encosto alto e apoio lombar mantêm a coluna ereta. Braços apoiados seguram o bebê sem tensionar os ombros por 20 a 40 minutos.' },
       { icon: 'heart', title: 'Depois da cesárea', text: 'O reclínio distribui o peso e tira a pressão da cicatriz e do assoalho pélvico ao sentar e levantar.' },
       { icon: 'moon', title: 'Pés elevados e madrugadas', text: 'Apoio para as pernas ajuda contra o inchaço do puerpério. Um canto fixo perto do berço reduz os deslocamentos noturnos.' },
+      { icon: 'heart', title: 'Um canto só para vocês', text: 'Um lugar fixo e calmo para amamentar cria rotina e vínculo: o bebê associa aquele canto ao momento de calma, e você tem um espaço seu no quarto.' },
     ],
     note: 'Segurança: amamente sentada em posição correta e evite dormir profundamente com o bebê na poltrona.',
     faq: [

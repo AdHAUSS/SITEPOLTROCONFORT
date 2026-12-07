@@ -57,7 +57,7 @@ export default function ProcedurePage({ slug }: { slug: string }) {
           <h2 className="font-display text-2xl">O que está incluído</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {included.map((item, i) => (
-              <div key={i} className="flex items-start gap-3">
+              <div key={i} className="flex items-start gap-3 lg:flex-col lg:gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold/15 text-gold"><item.icon size={20} aria-hidden /></span>
                 <span><strong className="block text-sm">{item.title}</strong><span className="block text-sm text-white/70">{item.text}</span></span>
               </div>
