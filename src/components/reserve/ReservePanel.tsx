@@ -62,7 +62,7 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
   else if (!addressOk) missing.push('Confira o endereço de entrega')
   if (num.trim() === '') missing.push('Informe o número da casa')
   const addressLine = addressOk ? `${street.trim()}, ${num.trim()}${comp.trim() ? ` - ${comp.trim()}` : ''} — ${district.trim()}, ${city.trim()}` : ''
-  const msg = q.total === null ? '' : [`Olá! Quero reservar a poltrona ${p?.name}.`, `Período: ${fmtDate(start!)} a ${fmtDate(end!)} (${q.days} dias)`, `Entrega: ${addressLine} — CEP ${fmtCep(cep)}`, `Locação: ${brl(q.rental!)} (${brl(q.daily!)} por dia)`, `Frete: a calcular`, `Pagamento: ${payTxt}`, `Total da locação: ${brl(q.total)}`].join('\n')
+  const msg = q.total === null ? '' : [`Olá! Quero reservar a poltrona ${p?.name}.`, `Período: ${fmtDate(start!)} a ${fmtDate(end!)} (${q.days} dias)`, `Entrega: ${addressLine} — CEP ${fmtCep(cep)}`, `Locação: ${brl(q.rental!)} (${brl(q.daily!)} por dia)`, `Frete: a calcular`, `Pagamento: ${payTxt}`, `Total da locação (sem frete): ${brl(q.total)}`].join('\n')
   const row = 'flex justify-between gap-4 py-2'
   return (
     <div className="rounded-[2rem] border border-navy/10 bg-white/70 p-6 md:p-10">
@@ -124,7 +124,6 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
               {methods.map(m => <button key={m.id} type="button" aria-pressed={method === m.id} onClick={() => setMethod(m.id)} className={`rounded-full border px-4 py-2 text-sm transition-colors ${method === m.id ? 'border-navy bg-navy text-white' : 'border-navy/30 hover:border-navy'}`}>{m.label}</button>)}
             </div>
             {method === 'credit' && <select aria-label="Número de parcelas" value={n} onChange={e => setN(Number(e.target.value))} className="mt-3 w-full rounded-full border border-navy/20 bg-white px-5 py-3">{counts.map(k => <option key={k} value={k}>{k}x{q.total !== null ? ` de ${brl((q.total) / k)}` : ''}</option>)}</select>}
-            <p className="mt-2 text-sm text-navy/70">O valor é o mesmo no Pix, no débito ou no crédito em até 3x sem juros.</p>
           </div>
         </div>
       </div>
@@ -136,14 +135,15 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
           <div className="hidden justify-between gap-4 py-2 lg:flex"><dt>Entrega</dt><dd className="text-right">{addressOk ? addressLine : 'informe o CEP'}</dd></div>
         </dl>
         <div className="mt-3 flex flex-col items-center border-t border-gold/40 pt-4 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
-          <span className="font-display text-xl">Total da locação</span>
+          <span className="font-display text-xl">Total da locação (sem frete)</span>
           <strong className="mt-1 font-display text-3xl text-gold lg:mt-0">{q.total !== null ? brl(q.total) : '—'}</strong>
         </div>
         {method === 'credit' && q.installment && <p className="mt-1 text-center text-sm text-white/70 lg:text-right">{n}x de {brl(q.installment)}</p>}
         {q.daily !== null && <p className="mt-1 text-center text-sm text-white/70 lg:text-right">{brl(q.daily)} por dia</p>}
+        <p className="mt-1 text-center text-sm font-semibold text-gold lg:text-right">Frete à parte — o operador calcula e soma a este valor.</p>
         <div className="mt-6">
           {canReserve ? (
-            <div className="flex justify-center lg:justify-start"><Button href={ctaHref(msg)}>Reservar pelo WhatsApp</Button></div>
+            <div className="flex justify-center lg:justify-end"><Button href={ctaHref(msg)}>Reservar pelo WhatsApp</Button></div>
           ) : (
             <div role="alert" className="rounded-2xl border border-red-300/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">
               <p className="font-semibold text-red-100">Falta preencher:</p>
