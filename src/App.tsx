@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { useReveal } from './lib/useReveal'
 import { useRoute } from './lib/useRoute'
 import { products } from './data/products'
@@ -27,6 +27,28 @@ const ProcedurePage = lazy(() => import('./pages/ProcedurePage'))
 const LegalPage = lazy(() => import('./pages/LegalPage'))
 import { legalPages } from './data/legal'
 const HOME_TITLE = document.title
+// PR #50: sem error boundary, uma falha transitória ao baixar o arquivo
+// da página lazy (rede instável) apagava o app inteiro — tela em branco
+// sem botão de tentar de novo, e o "voltar" não recuperava a home. O
+// boundary mostra uma mensagem com botão que recarrega a página; trocar
+// de rota monta um boundary novo (key), então a falha não persegue a
+// navegação.
+class PageErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false }
+  static getDerivedStateFromError() { return { hasError: true } }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="px-5 pb-24 pt-32 text-center">
+          <p className="text-lg font-semibold text-navy">Não foi possível carregar esta página.</p>
+          <p className="mt-2 text-navy/70">Pode ter sido uma falha momentânea de conexão. Tente novamente.</p>
+          <button type="button" onClick={() => window.location.reload()} className="mt-6 rounded-full bg-gold px-6 py-3 font-semibold text-navy">Tentar novamente</button>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
 // Descrição padrão do index.html, restaurada ao sair de uma página de
 // procedimento (PR #43: cada /para-quem/<slug> usa a meta própria).
 const HOME_META = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? ''
@@ -45,5 +67,5 @@ export default function App() {
     if (page === 'legal') { const lp = legalPages[slug ?? '']; document.title = lp ? `${lp.title} | PoltroConfort` : HOME_TITLE; setMetaDescription(HOME_META); return }
     document.title = HOME_TITLE; setMetaDescription(HOME_META)
   }, [slug, page])
-  return (<><Header /><main><Suspense fallback={<div className="px-5 pb-24 pt-32 text-center text-navy/70">Carregando…</div>}>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : page === 'procedure' && slug ? <ProcedurePage key={slug} slug={slug} /> : page === 'legal' && slug ? <LegalPage key={slug} slug={slug} /> : <><Hero /><About /><ForWhom /><Catalog /><ServiceAreas /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</Suspense></main><Footer /><FloatingWhatsApp /><CookieBanner /></>)
+  return (<><Header /><main><PageErrorBoundary key={key}><Suspense fallback={<div className="px-5 pb-24 pt-32 text-center text-navy/70">Carregando…</div>}>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : page === 'procedure' && slug ? <ProcedurePage key={slug} slug={slug} /> : page === 'legal' && slug ? <LegalPage key={slug} slug={slug} /> : <><Hero /><About /><ForWhom /><Catalog /><ServiceAreas /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</Suspense></PageErrorBoundary></main><Footer /><FloatingWhatsApp /><CookieBanner /></>)
 }
