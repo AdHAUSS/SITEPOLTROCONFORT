@@ -10,7 +10,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => { const f = () => setScrolled(scrollY > 40); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [])
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-navy/95 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-navy/95 backdrop-blur max-lg:backdrop-blur-none">
       <div className={`mx-auto flex ${scrolled ? 'h-16' : 'h-20'} transition-[height] duration-300 max-w-6xl items-center justify-between gap-3 px-5`}>
         <a href="/" aria-label="PoltroConfort, início" className="shrink-0"><img src={logo} alt="PoltroConfort" width={300} height={213} className={`${scrolled ? 'h-11' : 'h-14'} w-auto transition-all duration-300`} /></a>
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">

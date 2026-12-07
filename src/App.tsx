@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useReveal, useParallax } from './lib/useReveal'
+import { useReveal } from './lib/useReveal'
 import { useRoute } from './lib/useRoute'
 import { products } from './data/products'
 import { procedures } from './data/procedures'
@@ -34,7 +34,6 @@ function setMetaDescription(content: string) {
 export default function App() {
   const { key, page, slug } = useRoute()
   useReveal(key)
-  useParallax()
   useEffect(() => {
     if (page === 'simulator') { document.title = 'Simular locação | PoltroConfort'; setMetaDescription(HOME_META); return }
     if (page === 'model') { const p = products.find(x => x.slug === slug); document.title = p ? `${p.name} | PoltroConfort` : HOME_TITLE; setMetaDescription(HOME_META); return }
