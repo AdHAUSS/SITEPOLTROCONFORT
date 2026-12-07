@@ -20,6 +20,11 @@ section[id], footer[id] { scroll-margin-top: 0; }
 /* Corrige a rolagem horizontal no mobile: nada pode estourar a largura da tela. */
 html, body { overflow-x: clip; }
 body { @apply bg-sand font-sans text-navy antialiased; background-image: var(--paper); background-blend-mode: multiply; }
+/* Sem textura de papel no celular (PR #56): o multiply do body é
+   repintado a cada quadro da rolagem e causava as micro-travadas da
+   home. No computador a textura continua igual; no celular o fundo
+   fica só o bege liso (bg-sand). */
+@media (max-width: 767px) { body { background-image: none; } }
 .grain-light { background-image: var(--paper); background-blend-mode: soft-light; }
 .engraved { color: #1F3A5F; text-shadow: 0 1px 0 rgba(255,255,255,.9), 0 -1px 0 rgba(6,28,54,.45); }
 .engraved-dark { text-shadow: 0 -1px 0 rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.14); }
