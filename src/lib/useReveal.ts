@@ -6,6 +6,13 @@ import { useEffect } from 'react'
 // "uma vez só" (unobserve após revelar) e o site ficava estático ao voltar.
 // Sem IntersectionObserver ou com prefers-reduced-motion, a classe
 // reveal-ready nem é aplicada — ou seja, o conteúdo já nasce visível.
+// PR #50: o efeito rodava só na troca de rota. Nas páginas lazy (PR #48),
+// na troca de rota ainda está o "Carregando…" do Suspense — os elementos
+// da página só montam depois, quando o arquivo chega, e ninguém mais os
+// observava: nasciam invisíveis (opacity: 0) e ficavam assim para sempre,
+// só aparecendo na segunda visita (arquivo já em memória). Agora um
+// MutationObserver acompanha o que monta depois e observa os novos
+// [data-reveal] — a página revela mesmo chegando atrasada.
 export function useReveal(key?: unknown) {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
@@ -22,7 +29,17 @@ export function useReveal(key?: unknown) {
         e.target.classList.remove('is-in')
       }
     }), { threshold: [0, 0.12], rootMargin: '0px 0px -40px 0px' })
-    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => { el.style.setProperty('--d', `${el.dataset.reveal || 0}ms`); io.observe(el) })
-    return () => io.disconnect()
+    const watch = (el: HTMLElement) => { el.style.setProperty('--d', `${el.dataset.reveal || 0}ms`); io.observe(el) }
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(watch)
+    // Páginas lazy montam depois do efeito: observa o que for entrando.
+    const mo = new MutationObserver(muts => {
+      for (const m of muts) for (const n of m.addedNodes) {
+        if (!(n instanceof HTMLElement)) continue
+        if (n.hasAttribute('data-reveal')) watch(n)
+        n.querySelectorAll<HTMLElement>('[data-reveal]').forEach(watch)
+      }
+    })
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => { io.disconnect(); mo.disconnect() }
   }, [key])
 }
