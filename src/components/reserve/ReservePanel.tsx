@@ -118,7 +118,7 @@ export default function ReservePanel({ models, title = 'Reserve este modelo' }: 
               </div>
             </div>
           </div>
-          <div className="mt-auto pt-8">
+          <div className="pt-8">
             <H n={3 + off}>Pagamento</H>
             <div role="group" aria-label="Forma de pagamento" className="flex flex-wrap gap-2">
               {methods.map(m => <button key={m.id} type="button" aria-pressed={method === m.id} onClick={() => setMethod(m.id)} className={`rounded-full border px-4 py-2 text-sm transition-colors ${method === m.id ? 'border-navy bg-navy text-white' : 'border-navy/30 hover:border-navy'}`}>{m.label}</button>)}
