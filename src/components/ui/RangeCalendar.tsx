@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { MIN_RENTAL_DAYS } from '../../config/commercial'
+import { MIN_RENTAL_DAYS, MAX_RENTAL_DAYS } from '../../config/commercial'
 import { countDays } from '../../lib/quote'
 const MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
 const WD = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
@@ -11,11 +11,14 @@ export default function RangeCalendar({ start, end, onChange, onShortRange }: { 
   const [view, setView] = useState(new Date(today.getFullYear(), today.getMonth(), 1))
   const total = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate()
   const cells = [...Array(view.getDay()).fill(null), ...Array.from({ length: total }, (_, i) => new Date(view.getFullYear(), view.getMonth(), i + 1))] as (Date | null)[]
-  // Locação mínima de 5 dias: o término precisa ser no mínimo início + 4 dias.
+  // Locação de 7 a 30 dias: o término precisa ser no mínimo início + 6 dias
+  // e no máximo início + 29 dias.
   const minEnd = start ? addDays(start, MIN_RENTAL_DAYS - 1) : null
+  const maxEnd = start ? addDays(start, MAX_RENTAL_DAYS - 1) : null
   const pick = (d: Date) => {
     if (!start || end || d < start) { onChange(d, null); return }
     if (countDays(start, d) < MIN_RENTAL_DAYS) { onShortRange?.(d); return }
+    if (countDays(start, d) > MAX_RENTAL_DAYS) return
     onChange(start, d)
   }
   const canPrev = view > new Date(today.getFullYear(), today.getMonth(), 1)
@@ -37,15 +40,17 @@ export default function RangeCalendar({ start, end, onChange, onShortRange }: { 
           const edge = (start && t === start.getTime()) || (end && t === end.getTime())
           const mid = start && end && t > start.getTime() && t < end.getTime()
           // Dias entre o início e o término mínimo ficam indisponíveis: escolher
-          // um deles daria menos que a locação mínima de 5 dias.
+          // um deles daria menos que a locação mínima de 7 dias. Dias depois do
+          // término máximo também: dariam mais que a locação máxima de 30 dias.
           const tooShort = !end && minEnd !== null && d > start! && d < minEnd
-          const disabled = past || tooShort
-          const label = d.toLocaleDateString('pt-BR', { dateStyle: 'full' }) + (tooShort ? ` (abaixo da locação mínima de ${MIN_RENTAL_DAYS} dias)` : '')
+          const tooLong = !end && maxEnd !== null && d > maxEnd
+          const disabled = past || tooShort || tooLong
+          const label = d.toLocaleDateString('pt-BR', { dateStyle: 'full' }) + (tooShort ? ` (abaixo da locação mínima de ${MIN_RENTAL_DAYS} dias)` : tooLong ? ` (acima da locação máxima de ${MAX_RENTAL_DAYS} dias)` : '')
           return <button key={i} type="button" disabled={disabled} aria-pressed={!!edge} aria-label={label} onClick={() => pick(d)}
-            className={`mx-auto grid h-9 w-9 place-items-center self-center rounded-full text-sm transition-colors sm:h-11 sm:w-11 sm:text-base lg:h-12 lg:w-12 ${edge ? 'bg-navy text-white' : mid ? 'bg-gold/30' : 'hover:bg-sand'} ${past || tooShort ? 'text-navy/30' : ''}`}>{d.getDate()}</button>
+            className={`mx-auto grid h-9 w-9 place-items-center self-center rounded-full text-sm transition-colors sm:h-11 sm:w-11 sm:text-base lg:h-12 lg:w-12 ${edge ? 'bg-navy text-white' : mid ? 'bg-gold/30' : 'hover:bg-sand'} ${past || tooShort || tooLong ? 'text-navy/30' : ''}`}>{d.getDate()}</button>
         })}
       </div>
-      <p className="mt-3 text-sm text-navy/70">Locação mínima de {MIN_RENTAL_DAYS} dias.</p>
+      <p className="mt-3 text-sm text-navy/70">Locação de {MIN_RENTAL_DAYS} a {MAX_RENTAL_DAYS} dias.</p>
     </div>
   )
 }
