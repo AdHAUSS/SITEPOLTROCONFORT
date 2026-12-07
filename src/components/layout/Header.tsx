@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, X, ChevronDown } from 'lucide-react'
-import logo from '../../assets/logo.png'
+import logo from '../../assets/logo.webp'
 import { nav } from '../../config/brand'
 import { routes } from '../../config/routes'
 import { procedures } from '../../data/procedures'
@@ -12,7 +12,7 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/20 bg-navy/95 backdrop-blur">
       <div className={`mx-auto flex ${scrolled ? 'h-16' : 'h-20'} transition-[height] duration-300 max-w-6xl items-center justify-between gap-3 px-5`}>
-        <a href="/" aria-label="PoltroConfort, início" className="shrink-0"><img src={logo} alt="PoltroConfort" width={589} height={419} className={`${scrolled ? 'h-11' : 'h-14'} w-auto transition-all duration-300`} /></a>
+        <a href="/" aria-label="PoltroConfort, início" className="shrink-0"><img src={logo} alt="PoltroConfort" width={300} height={213} className={`${scrolled ? 'h-11' : 'h-14'} w-auto transition-all duration-300`} /></a>
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
           {nav.map(n => <a key={n.href} href={n.href} className="text-sm text-white transition hover:text-gold active:scale-95">{n.label}</a>)}
           <Button href={routes.simulator}>Simular Locação</Button>
