@@ -23,6 +23,16 @@ export default function CookieBanner() {
   const choose = (value: 'accepted' | 'declined') => {
     try { localStorage.setItem(KEY, value) } catch { /* segue sem salvar */ }
     if (value === 'accepted') loadGtm()
+    // PR #48 (B1): recusar depois de ter aceitado não apagava nada — os
+    // cookies de medição (_ga, _gid) da sessão anterior ficavam até
+    // expirarem. Agora a recusa apaga os cookies de medição no navegador.
+    if (value === 'declined') {
+      try {
+        for (const name of document.cookie.split(';').map(c => c.split('=')[0].trim())) {
+          if (/^(_ga|_gid|_gat)/.test(name)) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`
+        }
+      } catch { /* segue sem apagar */ }
+    }
     setVisible(false)
   }
   if (!visible) return null

@@ -27,7 +27,7 @@ export default function ModelPage({ slug }: { slug: string }) {
           <div>
             <h1 data-reveal className="engraved font-display text-4xl md:text-5xl">{p.name}</h1>
             <p data-reveal="120" data-from="right" className="mt-5 text-lg leading-relaxed text-navy/80">{p.longDescription}</p>
-            <ul data-reveal="220" className="mt-6 space-y-2">{p.features.map((f, i) => <li key={i} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-gold" />{f}</li>)}</ul>
+            <ul data-reveal="220" className="mt-6 space-y-2">{p.features.map((f, i) => <li key={i} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-navy" />{f}</li>)}</ul>
             <dl data-reveal="320" className="mt-8 divide-y divide-navy/10 rounded-2xl border border-navy/10 bg-white/60 text-sm">{p.specs.map(s => <div key={s.label} className="flex justify-between gap-4 px-5 py-3"><dt className="text-navy/70">{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
             <div data-reveal="420" className="mt-8 flex flex-wrap items-center gap-5"><Button href="#reserva">Reservar este modelo</Button><span className="text-sm text-navy/70">Planos a partir de <strong className="text-navy">{brl(commercial.rental.plans[0].total)}</strong> · {commercial.rental.plans[0].days} dias</span></div>
           </div>

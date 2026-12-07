@@ -10,7 +10,7 @@ export default function LegalPage({ slug }: { slug: string }) {
       <div className="mx-auto max-w-3xl px-5">
         <a href="/" className="inline-flex items-center gap-2 text-sm text-ink hover:text-navy"><ArrowLeft size={16} />Voltar ao início</a>
         <h1 data-reveal className="engraved mt-8 font-display text-4xl md:text-5xl">{page.title}</h1>
-        <p className="mt-3 text-sm text-navy/60">Última atualização: 06 de dezembro de 2026</p>
+        <p className="mt-3 text-sm text-navy/60">Última atualização: 07 de dezembro de 2026</p>
         <p data-reveal="120" className="mt-6 text-lg leading-relaxed text-navy/80">{page.intro}</p>
         {page.sections.map(s => (
           <div key={s.h} data-reveal className="mt-10">
