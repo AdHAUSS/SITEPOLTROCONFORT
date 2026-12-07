@@ -4,9 +4,9 @@ export const brand = {
   tagline: 'Poltrona Pós-Cirúrgica Premium',
   about: 'Locação de poltronas para pós-operatório, com entrega, instalação e orientação de uso.',
   area: 'São Paulo capital e região',
-  // TEMPORÁRIO PARA TESTE (4 dez 2026): número da Sheila, não da cliente.
-  // Trocar pelo WhatsApp oficial da PoltroConfort antes do lançamento.
-  whatsappNumber: '5511959914018',
+  // WhatsApp oficial da PoltroConfort (Patrícia), atualizado pela Sheila em
+  // 7 dez 2026. Antes era o número pessoal da Sheila, só para teste.
+  whatsappNumber: '5511933664937',
   instagramUrl: 'https://www.instagram.com/poltroconfort_ofc/',
   privacyUrl: '/privacidade',
   termsUrl: '/termos',
