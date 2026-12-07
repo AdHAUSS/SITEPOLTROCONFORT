@@ -14,7 +14,7 @@ const InstagramIcon = ({ size = 28, className = '' }: { size?: number; className
 )
 export default function Footer() {
   return (
-    <footer id="contato" className="grain-light rounded-t-[2.5rem] border-t border-gold/20 bg-navy py-12 text-white/80 md:rounded-t-[4rem] md:py-16">
+    <footer id="contato" className="grain-light rounded-t-[2.5rem] border-t border-gold/20 bg-navy py-12 pb-24 text-white/80 md:rounded-t-[4rem] md:py-16">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-3">
         <div><img src={logo} alt="PoltroConfort" width={300} height={213} className="h-16 w-auto" /><p className="mt-4 max-w-xs text-sm">{brand.about}</p></div>
         <nav aria-label="Rodapé" className="flex flex-col gap-2 text-sm"><span className="mb-1 text-xs font-semibold uppercase tracking-wider text-white/50">Navegação</span>{nav.map(n => <a key={n.href} href={n.href} className="w-fit hover:text-gold">{n.label}</a>)}</nav>
@@ -30,9 +30,14 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-white/10 px-5 pt-6 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
+      {/* Barra inferior (PR #57): no celular os links legais empilhavam
+          com quebra irregular e ficavam grudados na linha da área e no
+          copyright — agora são uma lista vertical com respiro, e o
+          rodapé ganha mais espaço embaixo para o copyright não ficar
+          atrás do botão flutuante do WhatsApp. No computador nada muda. */}
+      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-4 border-t border-white/10 px-5 pt-6 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
         <span>Área de atendimento: {brand.area}</span>
-        <nav aria-label="Informações legais" className="flex flex-wrap gap-x-5 gap-y-2">
+        <nav aria-label="Informações legais" className="flex flex-col items-start gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
           <a href={brand.privacyUrl || '#contato'} className="hover:text-gold">Política de privacidade</a>
           <a href={brand.termsUrl || '#contato'} className="hover:text-gold">Termos de uso</a>
           <a href={brand.cancellationUrl || '#contato'} className="hover:text-gold">Cancelamento e reembolso</a>
