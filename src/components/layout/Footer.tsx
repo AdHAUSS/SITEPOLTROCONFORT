@@ -20,11 +20,11 @@ export default function Footer() {
         <nav aria-label="Rodapé" className="flex flex-col gap-2 text-sm"><span className="mb-1 text-xs font-semibold uppercase tracking-wider text-white/50">Navegação</span>{nav.map(n => <a key={n.href} href={n.href} className="w-fit hover:text-gold">{n.label}</a>)}</nav>
         <div className="flex flex-col gap-3">
           <span className="mb-1 text-xs font-semibold uppercase tracking-wider text-white/50">Contato</span>
-          <a href={ctaHref()} aria-label="Falar conosco no WhatsApp" className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 transition hover:border-gold hover:bg-white/10">
+          <a href={ctaHref()} aria-label="Falar conosco no WhatsApp" className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 transition hover:border-gold hover:bg-white/10 active:scale-[0.98]">
             <MessageCircle size={28} className="shrink-0 text-gold" />
             <span><strong className="block text-white">Fale conosco no WhatsApp</strong><span className="block text-sm text-white/70">Clique para abrir a conversa</span></span>
           </a>
-          <a href={brand.instagramUrl || '#contato'} aria-label="Siga-nos no Instagram: arroba poltroconfort_ofc" className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 transition hover:border-gold hover:bg-white/10">
+          <a href={brand.instagramUrl || '#contato'} aria-label="Siga-nos no Instagram: arroba poltroconfort_ofc" className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 transition hover:border-gold hover:bg-white/10 active:scale-[0.98]">
             <InstagramIcon size={28} className="shrink-0 text-gold" />
             <span><strong className="block text-white">Siga-nos no Instagram</strong><span className="block text-sm text-white/70">@poltroconfort_ofc</span></span>
           </a>
