@@ -23,7 +23,7 @@ export const images = {
   hero: { src: u('hero.webp'), alt: 'Paciente se levantando com apoio do sistema LIFT de uma poltrona', fit: 'contain' as Fit },
   // Carrossel do banner (PR #5, 5 dez 2026): 3 fotos geradas por IA, enviadas
   // pela Sheila. Versão mobile (PR #14, 6 dez 2026): mesma cena em vertical
-  // 928x1152 (4:5), usada pelo <picture> abaixo de 768 px; a larga 1920x820
+  // 768x1376, usada pelo <picture> abaixo de 768 px; a larga 1920x820
   // continua no desktop. mobileSrc é a foto vertical da mesma cena.
   // pela Sheila, otimizadas para WebP (~100-150 KB cada). A 1ª é a principal
   // e mantém o texto atual do site; as outras 2 têm chamada própria, aprovada
@@ -48,7 +48,7 @@ export const images = {
       mobileSrc: u('hero-idoso-mobile.webp'),
       alt: 'Idoso sorrindo ao se levantar da poltrona com o sistema LIFT',
       headline: 'Levantar com segurança, sem esforço.',
-      sub: 'O sistema LIFT ajuda a levantar e sentar sem forçar o corpo — mais autonomia e menos dor para idosos e para quem está se recuperando.',
+      sub: 'O sistema LIFT ajuda a levantar e sentar sem forçar o corpo — mais autonomia e mais conforto para idosos e para quem está se recuperando.',
       flip: true,
       pos: '25% 0%',
     },
@@ -67,6 +67,10 @@ export const images = {
   // descansando com a perna elevada na poltrona, enviada pela Sheila em
   // 7 dez 2026. 1919x820, mesmo formato das fotos do banner.
   ortopedia: { src: u('ortopedia.webp'), alt: 'Mulher com joelheira ortopédica descansando com a perna elevada na poltrona' },
+  // Versão celular da ortopedia (PR #48, A7/M8): a página mostra a foto em
+  // 16:9 no celular (~390 px de largura), então a versão de 1919 px era
+  // peso morto — 768x432, mesmo recorte da foto original.
+  ortopediaMobile: { src: u('ortopedia-mobile.webp'), alt: 'Mulher com joelheira ortopédica descansando com a perna elevada na poltrona' },
   spotlight: { src: u('ambiente.webp'), alt: 'Ambiente residencial com poltrona PoltroConfort', fit: 'cover' as Fit },
   // Galeria de cada modelo (1 foto real cada, por enquanto). A foto também aparece no card do catálogo.
   // Otimização (PR #45, 7 dez 2026): os JPEGs originais do WhatsApp foram
@@ -78,5 +82,14 @@ export const images = {
     grande: [u('grande.webp')],
     'extra-grande': [u('extra-grande.webp')],
   } as Record<string, string[]>,
+  // Miniaturas do simulador (PR #48, M10): os botões de modelo exibem a
+  // foto com 80x64 px — antes baixavam a foto de 800 px (~349 KB no total).
+  // As miniaturas têm 160 px de largura (~8–15 KB cada).
+  thumbs: {
+    compacto: u('compacto-thumb.webp'),
+    medio: u('medio-thumb.webp'),
+    grande: u('grande-thumb.webp'),
+    'extra-grande': u('extra-grande-thumb.webp'),
+  } as Record<string, string>,
   productFit: 'cover' as Fit,
 }

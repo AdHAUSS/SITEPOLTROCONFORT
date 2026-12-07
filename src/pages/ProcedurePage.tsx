@@ -36,14 +36,18 @@ export default function ProcedurePage({ slug }: { slug: string }) {
         <a href="/#para-quem-e" className="inline-flex items-center gap-2 text-sm text-ink hover:text-navy"><ArrowLeft size={16} />Para quem é</a>
         <h1 data-reveal className="engraved mt-8 max-w-3xl font-display text-4xl md:text-5xl">{p.headline}</h1>
         <p data-reveal="120" className="mt-5 max-w-2xl text-lg leading-relaxed text-navy/80">{p.intro}</p>
-        <div data-reveal="200" className="mt-10 overflow-hidden rounded-[2rem] shadow-[0_24px_60px_rgba(6,28,54,0.28)]"><img src={p.image} alt={p.imageAlt} loading="lazy" style={{ objectPosition: p.pos }} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" /></div>
+        {/* PR #48 (A7): foto mobile no celular. Antes, a página servia a
+            foto de 1920 px até no celular (~92 KB a mais por página). O
+            padrão é o mesmo do Hero (<picture> + mobileSrc); a ortopedia
+            ganhou uma versão mobile própria (ortopedia-mobile.webp). */}
+        <div data-reveal="200" className="mt-10 overflow-hidden rounded-[2rem] shadow-[0_24px_60px_rgba(6,28,54,0.28)]"><picture><source media="(min-width: 768px)" srcSet={p.image} /><img src={p.mobileImage} alt={p.imageAlt} loading="lazy" style={{ objectPosition: p.pos }} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" /></picture></div>
         <h2 data-reveal className="mt-14 font-display text-3xl">{p.benefitsHeading}</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {p.benefits.map((b, i) => {
             const Icon = benefitIcons[b.icon] ?? Check
             return (
               <div key={i} data-reveal={i * 100} className="rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-[0_10px_30px_rgba(6,28,54,0.08)]">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-gold/15 text-gold"><Icon size={22} aria-hidden /></span>
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-gold/15 text-navy"><Icon size={22} aria-hidden /></span>
                 <h3 className="mt-4 font-display text-xl">{b.title}</h3>
                 <p className="mt-2 text-navy/80">{b.text}</p>
               </div>
@@ -51,7 +55,7 @@ export default function ProcedurePage({ slug }: { slug: string }) {
           })}
         </div>
         {p.note && (
-          <p data-reveal className="mt-6 flex gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-4 text-sm text-navy/80"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-gold" />{p.note}</p>
+          <p data-reveal className="mt-6 flex gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-4 text-sm text-navy/80"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-navy" />{p.note}</p>
         )}
         <div data-reveal className="mt-12 rounded-[2rem] bg-navy p-7 text-white shadow-[0_24px_60px_rgba(6,28,54,0.28)] md:p-9">
           <h2 className="font-display text-2xl">O que está incluído</h2>
@@ -74,7 +78,7 @@ export default function ProcedurePage({ slug }: { slug: string }) {
                   <img src={pr.gallery[0]} alt={`Poltrona ${pr.name}`} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" />
                   <strong className="mt-4 block font-display text-xl">{pr.name}</strong>
                   <span className="mt-1 block text-sm text-navy/70">{pr.description}</span>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-navy">Ver a poltrona {pr.name}<ArrowRight size={16} className="text-gold transition-transform group-hover:translate-x-0.5" /></span>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-navy">Ver a poltrona {pr.name}<ArrowRight size={16} className="text-navy transition-transform group-hover:translate-x-0.5" /></span>
                 </a>
               ))}
             </div>
@@ -96,6 +100,11 @@ export default function ProcedurePage({ slug }: { slug: string }) {
             </div>
           </aside>
         </div>
+        {/* PR #48 (M5): aviso médico no rodapé das 4 páginas. A isenção já
+            existia nos Termos (§9), mas não aparecia aqui — onde a pessoa
+            lê os benefícios. A poltrona é apoio ao conforto e à mobilidade,
+            não tratamento. */}
+        <p data-reveal className="mt-12 text-center text-sm text-navy/60">A poltrona é um apoio ao conforto e à mobilidade durante a recuperação — siga sempre a orientação da sua equipe médica.</p>
       </div>
     </section>
   )

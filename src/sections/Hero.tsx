@@ -10,6 +10,25 @@ export default function Hero() {
   const slides = images.heroSlides
   const [active, setActive] = useState(0)
   const [reducedMotion, setReducedMotion] = useState(false)
+  // PR #48 (A4): na primeira carga só o banner ativo existe no DOM. Antes,
+  // os 3 banners eram renderizados sempre — e como o hero é a primeira
+  // tela, o `loading="lazy"` dos outros 2 não adiava nada: ~175 KB a mais
+  // no celular para baixar 2 fotos invisíveis. Agora o próximo banner é
+  // pré-carregado 1 s depois da troca (fora do caminho do LCP) e entra em
+  // cache antes da troca automática de 6 s. O banner ativo sempre rende
+  // a imagem, então a navegação manual (bolinhas/setas) também funciona.
+  const [loaded, setLoaded] = useState<ReadonlySet<number>>(new Set([0]))
+  useEffect(() => {
+    const next = (active + 1) % slides.length
+    if (loaded.has(next)) return
+    const t = setTimeout(() => {
+      const s = slides[next]
+      const a = new Image(); a.src = s.src
+      const b = new Image(); b.src = s.mobileSrc
+      setLoaded(prev => new Set(prev).add(next))
+    }, 1000)
+    return () => clearTimeout(t)
+  }, [active, loaded, slides])
   useEffect(() => { setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches) }, [])
   // Troca automática suave (fade) a cada 6 s, sem botão de pausa: os banners
   // passam sozinhos. Só não troca automaticamente para quem prefere
@@ -26,16 +45,18 @@ export default function Hero() {
       {/* PR #14 — foto vertical no celular, texto por cima como no desktop:
           a faixa do PR #13 ficou desconfigurada (foto fininha, texto longe
           da foto, setas enormes). Agora cada banner tem duas versões da
-          mesma cena: a larga 1920x820 no computador e a vertical 928x1152
-          (4:5) no celular, escolhida pelo <picture> por largura de tela.
+          mesma cena: a larga 1920x820 no computador e a vertical 768x1376
+          no celular, escolhida pelo <picture> por largura de tela.
           O texto volta a ficar por cima da foto, com o gradiente azul da
           marca. As fotos começam abaixo do header (top-20 = 80 px). */}
       {slides.map((s, i) => (
         <div key={s.src} aria-hidden={i !== active} className={`absolute inset-x-0 bottom-0 top-20 transition-opacity duration-1000 ${i === active ? 'opacity-100' : 'opacity-0'}`}>
+          {(i === active || loaded.has(i)) && (
           <picture className="block h-full w-full">
             <source media="(min-width: 768px)" srcSet={s.src} />
             <img src={s.mobileSrc} alt="" fetchPriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} style={{ objectPosition: s.pos }} className={`h-full w-full object-cover ${s.flip ? '-scale-x-100' : ''}`} />
           </picture>
+          )}
           {/* PR #15 — gradiente vertical no celular: o gradiente lateral do
               desktop cobria a foto inteira no celular (o texto ocupa quase
               toda a largura) e a pessoa ficava escondida atrás do azul.

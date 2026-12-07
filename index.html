@@ -18,6 +18,18 @@
     <meta name="twitter:title" content="PoltroConfort | Poltrona Pós-Cirúrgica Premium" />
     <meta name="twitter:description" content="Mais conforto e praticidade durante sua recuperação." />
     <meta name="twitter:image" content="https://poltroconfort.com.br/images/hero.webp" />
+    <!-- Preload do LCP (PR #48, A5): a imagem do primeiro banner é a maior
+         pintura da primeira tela. O React só monta o <img> depois de baixar
+         e executar o JS, então o navegador descobriria a URL tarde — maior
+         suspeito do LCP de 3,5 s no celular. O preload avisa antes, com
+         media para separar celular e computador (mesmo corte do <picture>
+         do Hero). Caminho relativo: o documento é sempre servido na raiz
+         do site, então funciona no GitHub Pages (/SITEPOLTROCONFORT/) e
+         no domínio final (/). Nas rotas internas a imagem também é
+         pré-carregada sem uso — custo aceito porque a home é a porta de
+         entrada do site. -->
+    <link rel="preload" as="image" href="images/hero-pos-operatorio-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="images/hero-pos-operatorio.webp" media="(min-width: 768px)" fetchpriority="high" />
     <!-- Google Tag Manager (PR #21): NÃO carrega direto aqui. O banner de
          cookies (CookieBanner + lib/analytics.ts) só injeta o gtm.js depois
          que o visitante aceita os cookies. Sem aceite, não há rastreamento. -->

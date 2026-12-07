@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useReveal } from './lib/useReveal'
 import { useRoute } from './lib/useRoute'
 import { products } from './data/products'
@@ -16,11 +16,15 @@ import Differentials from './sections/Differentials'
 import Reviews from './sections/Reviews'
 import Faq from './sections/Faq'
 import FinalCta from './sections/FinalCta'
-import ModelPage from './pages/ModelPage'
-import SimulatorPage from './pages/SimulatorPage'
-import ProcedurePage from './pages/ProcedurePage'
-import LegalPage from './pages/LegalPage'
 import CookieBanner from './components/layout/CookieBanner'
+// PR #48 (A6): as páginas fora da home carregam sob demanda. Antes, o
+// simulador, o calendário e as páginas legais iam junto no JS inicial —
+// 44 KiB de JS não usado na home, medido pelo PageSpeed. A home continua
+// com os imports estáticos de sempre, então o Suspense nunca dispara nela.
+const ModelPage = lazy(() => import('./pages/ModelPage'))
+const SimulatorPage = lazy(() => import('./pages/SimulatorPage'))
+const ProcedurePage = lazy(() => import('./pages/ProcedurePage'))
+const LegalPage = lazy(() => import('./pages/LegalPage'))
 import { legalPages } from './data/legal'
 const HOME_TITLE = document.title
 // Descrição padrão do index.html, restaurada ao sair de uma página de
@@ -41,5 +45,5 @@ export default function App() {
     if (page === 'legal') { const lp = legalPages[slug ?? '']; document.title = lp ? `${lp.title} | PoltroConfort` : HOME_TITLE; setMetaDescription(HOME_META); return }
     document.title = HOME_TITLE; setMetaDescription(HOME_META)
   }, [slug, page])
-  return (<><Header /><main>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : page === 'procedure' && slug ? <ProcedurePage key={slug} slug={slug} /> : page === 'legal' && slug ? <LegalPage key={slug} slug={slug} /> : <><Hero /><About /><ForWhom /><Catalog /><ServiceAreas /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</main><Footer /><FloatingWhatsApp /><CookieBanner /></>)
+  return (<><Header /><main><Suspense fallback={<div className="px-5 pb-24 pt-32 text-center text-navy/70">Carregando…</div>}>{page === 'model' && slug ? <ModelPage key={slug} slug={slug} /> : page === 'simulator' ? <SimulatorPage /> : page === 'procedure' && slug ? <ProcedurePage key={slug} slug={slug} /> : page === 'legal' && slug ? <LegalPage key={slug} slug={slug} /> : <><Hero /><About /><ForWhom /><Catalog /><ServiceAreas /><HowItWorks /><Differentials /><Reviews /><Faq /><FinalCta /></>}</Suspense></main><Footer /><FloatingWhatsApp /><CookieBanner /></>)
 }

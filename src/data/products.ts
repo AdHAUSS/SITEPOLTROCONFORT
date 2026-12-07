@@ -1,5 +1,5 @@
 import { images } from '../config/images'
-export interface Product { slug: string; name: string; description: string; longDescription: string; features: string[]; specs: { label: string; value: string }[]; gallery: string[]; provisional: boolean }
+export interface Product { slug: string; name: string; description: string; longDescription: string; features: string[]; specs: { label: string; value: string }[]; gallery: string[]; thumb: string; provisional: boolean }
 const TBD = 'A definir'
 // Modelos reais (nomes e descrições confirmados pela Sheila em 4 dez 2026,
 // conforme o print do catálogo). Revestimento confirmado pela Sheila em
@@ -11,6 +11,9 @@ const make = (slug: string, name: string, description: string, features: string[
   name,
   provisional: false,
   gallery: images.products[slug],
+  // Miniatura do simulador (PR #48, M10): 160 px, usada só nos botões de
+  // modelo do ReservePanel, que exibem a foto com 80x64 px.
+  thumb: images.thumbs[slug],
   description,
   longDescription: description,
   features,
