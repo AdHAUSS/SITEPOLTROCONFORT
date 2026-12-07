@@ -26,7 +26,7 @@ export default function ForWhom() {
             <I size={28} className="text-gold" />
             <strong className="mt-4 block text-lg leading-snug">{t}</strong>
             <span className="mt-2 block text-navy/80">{d}</span>
-            <a href={routes.procedure(slug)} className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-navy transition hover:text-gold">Saiba mais<ArrowRight size={16} /></a>
+            <a href={routes.procedure(slug)} className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-navy transition hover:text-gold active:scale-95">Saiba mais<ArrowRight size={16} /></a>
           </li>
         ))}
       </ul>
