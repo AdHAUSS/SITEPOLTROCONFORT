@@ -17,10 +17,8 @@ function appRoot(): string {
 }
 const u = (f: string) => `${appRoot()}images/${f}`
 // ATENÇÃO (4 dez 2026): cada modelo tem UMA foto real por enquanto.
-// A Sheila subiu as fotos com os nomes originais do WhatsApp em
-// public/images/ (sem renomear, e as antigas modelo-a/b/c.webp ficaram lá).
-// Os caminhos abaixo usam os nomes reais, com espaços codificados (%20).
-// Para renomear depois, renomeie os arquivos no GitHub e ajuste aqui.
+// As fotos dos modelos foram renomeadas no PR #45 (compacto/medio/grande/
+// extra-grande.webp); as antigas modelo-a/b/c.webp continuam sem uso.
 export const images = {
   hero: { src: u('hero.webp'), alt: 'Paciente se levantando com apoio do sistema LIFT de uma poltrona', fit: 'contain' as Fit },
   // Carrossel do banner (PR #5, 5 dez 2026): 3 fotos geradas por IA, enviadas
@@ -71,11 +69,14 @@ export const images = {
   ortopedia: { src: u('ortopedia.webp'), alt: 'Mulher com joelheira ortopédica descansando com a perna elevada na poltrona' },
   spotlight: { src: u('ambiente.webp'), alt: 'Ambiente residencial com poltrona PoltroConfort', fit: 'cover' as Fit },
   // Galeria de cada modelo (1 foto real cada, por enquanto). A foto também aparece no card do catálogo.
+  // Otimização (PR #45, 7 dez 2026): os JPEGs originais do WhatsApp foram
+  // convertidos para WebP e reduzidos para 800 px de largura (o card exibe
+  // com ~500 px), com nomes simples — as fotos são as mesmas, só mais leves.
   products: {
-    compacto: [u('WhatsApp%20Image%202026-12-04%20at%2016.53.44%20(1).jpeg')],
-    medio: [u('WhatsApp%20Image%202026-12-04%20at%2016.53.42%20(1).jpeg')],
-    grande: [u('WhatsApp%20Image%202026-12-04%20at%2016.53.42.jpeg')],
-    'extra-grande': [u('WhatsApp%20Image%202026-12-04%20at%2016.53.43.jpeg')],
+    compacto: [u('compacto.webp')],
+    medio: [u('medio.webp')],
+    grande: [u('grande.webp')],
+    'extra-grande': [u('extra-grande.webp')],
   } as Record<string, string[]>,
   productFit: 'cover' as Fit,
 }
