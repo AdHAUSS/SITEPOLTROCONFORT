@@ -17,14 +17,18 @@ export default function Hero() {
   // pré-carregado 1 s depois da troca (fora do caminho do LCP) e entra em
   // cache antes da troca automática de 6 s. O banner ativo sempre rende
   // a imagem, então a navegação manual (bolinhas/setas) também funciona.
+  // PR #49: o pré-carregamento baixava as DUAS versões do próximo banner
+  // (desktop + mobile) — no celular, a versão de 1920 px (~272 KB nos 2
+  // banners seguintes) baixava sem nunca ser exibida. Agora só baixa a
+  // variante da largura de tela atual, igual ao <picture>.
   const [loaded, setLoaded] = useState<ReadonlySet<number>>(new Set([0]))
   useEffect(() => {
     const next = (active + 1) % slides.length
     if (loaded.has(next)) return
     const t = setTimeout(() => {
       const s = slides[next]
-      const a = new Image(); a.src = s.src
-      const b = new Image(); b.src = s.mobileSrc
+      const isDesktop = window.matchMedia('(min-width: 768px)').matches
+      const img = new Image(); img.src = isDesktop ? s.src : s.mobileSrc
       setLoaded(prev => new Set(prev).add(next))
     }, 1000)
     return () => clearTimeout(t)
