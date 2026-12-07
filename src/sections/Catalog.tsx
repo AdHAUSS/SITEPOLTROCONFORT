@@ -9,6 +9,7 @@ export default function Catalog() {
   const fit = images.productFit === 'cover' ? 'object-cover' : 'object-contain p-6'
   return (
     <Section id="poltronas">
+      <div className="no-reveal-mobile">
       <H2>Nossas Poltronas</H2>
       <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {products.map((p, i) => (
@@ -22,6 +23,7 @@ export default function Catalog() {
             </div>
           </article></div>
         ))}
+      </div>
       </div>
     </Section>
   )

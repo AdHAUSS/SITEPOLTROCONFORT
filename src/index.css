@@ -50,3 +50,23 @@ button:active { transform: scale(.97); }
 .reveal-ready .tl.is-in .tl-x, .reveal-ready .tl.is-in .tl-y { transform: none; transition: transform 2.4s linear; }
 .reveal-ready .tl .tl-step { opacity: 0; transform: translateY(18px); }
 .reveal-ready .tl.is-in .tl-step { opacity: 1; transform: none; transition: opacity .7s ease-out, transform .7s ease-out; transition-delay: calc(var(--i) * 800ms); }
+/* Sem animação de entrada no celular (PR #51): nas seções marcadas com
+   .no-reveal-mobile o conteúdo já nasce visível — sem reveal dos cartões,
+   sem linha dourada se desenhando, sem passos aparecendo um por um. No
+   computador a animação continua igual. Motivo: no celular os 4 cartões
+   do catálogo animavam em sequência (até 360 ms de atraso + 0,8 s cada)
+   exatamente enquanto as 4 fotos decodificavam — e a linha do Como Locar
+   levava 2,4 s com os passos entrando a 800 ms um do outro; é isso que
+   trava a rolagem. Sem transição, o navegador só pinta o conteúdo. */
+@media (max-width: 767px) {
+  .reveal-ready .no-reveal-mobile [data-reveal],
+  .reveal-ready .no-reveal-mobile [data-reveal].is-in { opacity: 1; transform: none; transition: none; }
+  .reveal-ready .no-reveal-mobile [data-reveal] .line,
+  .reveal-ready .no-reveal-mobile [data-reveal].is-in .line { transform: none; transition: none; }
+  .reveal-ready .no-reveal-mobile .tl .tl-x,
+  .reveal-ready .no-reveal-mobile .tl.is-in .tl-x,
+  .reveal-ready .no-reveal-mobile .tl .tl-y,
+  .reveal-ready .no-reveal-mobile .tl.is-in .tl-y { transform: none; transition: none; }
+  .reveal-ready .no-reveal-mobile .tl .tl-step,
+  .reveal-ready .no-reveal-mobile .tl.is-in .tl-step { opacity: 1; transform: none; transition: none; }
+}
