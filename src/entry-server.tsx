@@ -69,6 +69,21 @@ function routeMeta(route: string, home: HomeMeta): Omit<RenderedRoute, 'html'> {
   return { title: home.title, description: home.description, canonical: `${SITE_URL}/`, expect: 'Mais conforto e praticidade durante sua recuperação.' }
 }
 
+// As páginas lazy do App (PR #48) são importadas antes da primeira
+// renderização: com os módulos já em cache, nenhum Suspense boundary
+// suspende durante a pré-renderização e o HTML sai sem o fallback
+// "Carregando…" (nem o template/script de troca do streaming).
+let preloaded: Promise<unknown> | null = null
+function preloadPages() {
+  preloaded ??= Promise.all([
+    import('./pages/ModelPage'),
+    import('./pages/SimulatorPage'),
+    import('./pages/ProcedurePage'),
+    import('./pages/LegalPage'),
+  ])
+  return preloaded
+}
+
 export async function render(route: string, home: HomeMeta): Promise<RenderedRoute> {
   // O useRoute lê location.pathname na primeira renderização.
   const g = globalThis as unknown as { location?: { pathname: string; hash: string } }
@@ -77,13 +92,22 @@ export async function render(route: string, home: HomeMeta): Promise<RenderedRou
     g.location.hash = ''
   }
   const meta = routeMeta(route, home)
+  await preloadPages()
   const errors: unknown[] = []
   const stream = await renderToReadableStream(
     <StrictMode><App /></StrictMode>,
-    { onError: (err) => { errors.push(err) } },
+    {
+      onError: (err) => {
+        // Sem este log, um erro capturado pelo error boundary some e o
+        // build só mostra a checagem do prerender.mjs, sem a causa.
+        console.error(`prerender: erro de renderização em ${route}:`, err)
+        errors.push(err)
+      },
+    },
   )
-  // Ler o stream até o fim aguarda todos os Suspense boundaries (as
-  // páginas lazy) — sem isso o HTML sairia com o fallback.
+  // allReady só resolve quando todos os Suspense boundaries terminaram;
+  // ler o stream antes disso pode devolver só o shell, com o fallback.
+  await stream.allReady
   const html = await new Response(stream).text()
   if (errors.length > 0) throw errors[0]
   return { ...meta, html }

@@ -80,7 +80,16 @@ const { render } = await import(new URL('../dist-ssr/entry-server.js', import.me
 
 for (const route of ROUTES) {
   const { html, title, description, canonical, expect } = await render(route, { title: homeTitle, description: homeDescription })
-  if (html.includes('Carregando…') || html.includes('Não foi possível carregar esta página.')) {
+  const bad = html.includes('Carregando…')
+    ? 'Carregando…'
+    : html.includes('Não foi possível carregar esta página.')
+      ? 'Não foi possível carregar esta página.'
+      : null
+  if (bad) {
+    // Diagnóstico no log do CI: sem o trecho ao redor, a falha não diz
+    // se foi fallback do Suspense, error boundary ou resíduo do streaming.
+    const i = html.indexOf(bad)
+    console.error(`prerender: diagnóstico ${route}: html com ${html.length} bytes; trecho: ${JSON.stringify(html.slice(Math.max(0, i - 300), i + 300))}`)
     throw new Error(`prerender: ${route} renderizou o fallback/erro do Suspense`)
   }
   if (!html.includes(expect)) {
