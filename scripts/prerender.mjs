@@ -80,7 +80,16 @@ const { render } = await import(new URL('../dist-ssr/entry-server.js', import.me
 
 for (const route of ROUTES) {
   const { html, title, description, canonical, expect } = await render(route, { title: homeTitle, description: homeDescription })
-  if (html.includes('Carregando…') || html.includes('Não foi possível carregar esta página.')) {
+  const bad = html.includes('Carregando…')
+    ? 'Carregando…'
+    : html.includes('Não foi possível carregar esta página.')
+      ? 'Não foi possível carregar esta página.'
+      : null
+  if (bad) {
+    // Diagnóstico no log do CI: sem o trecho ao redor, a falha não diz
+    // se foi fallback do Suspense, error boundary ou resíduo do streaming.
+    const i = html.indexOf(bad)
+    console.error(`prerender: diagnóstico ${route}: html com ${html.length} bytes; trecho: ${JSON.stringify(html.slice(Math.max(0, i - 300), i + 300))}`)
     throw new Error(`prerender: ${route} renderizou o fallback/erro do Suspense`)
   }
   if (!html.includes(expect)) {
@@ -88,7 +97,16 @@ for (const route of ROUTES) {
   }
   const depth = route === '/' ? 0 : route.split('/').filter(Boolean).length
   const rel = depth === 0 ? './' : '../'.repeat(depth)
-  let page = template
+  // Fora da home, o preload do banner do hero é peso morto (a imagem nem
+  // está na página) — e o caminho relativo não valeria na sub-rota.
+  // Precisa sair do TEMPLATE, antes de injetar o HTML da rota: o HTML
+  // renderizado é uma linha só e pode conter rel="preload" (o React emite
+  // preload das imagens da página) — filtrar linhas depois da injeção
+  // apagava a página inteira.
+  const baseTemplate = route === '/'
+    ? template
+    : template.split('\n').filter((l) => !l.includes('rel="preload"')).join('\n')
+  let page = baseTemplate
     // Sem o reveal-ready, o conteúdo pré-renderizado nasceria visível e
     // sumiria quando o JS montasse o app (o useReveal esconde os
     // [data-reveal] até revelar) — um piscar a cada carga. Com a classe
@@ -100,7 +118,9 @@ for (const route of ROUTES) {
     .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${canonical}" />`)
     .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${escapeAttr(title)}" />`)
     .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeAttr(description)}" />`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
+    // Função no replace: com string, sequências $&/$' dentro do HTML
+    // (preços, textos) seriam interpretadas como padrões de substituição.
+    .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
     // Caminhos relativos à profundidade da rota (base './' do Vite):
     // ./assets e /assets (logo importado) e /images (u() com appRoot '/').
     .replaceAll('./assets/', `${rel}assets/`)
@@ -109,14 +129,14 @@ for (const route of ROUTES) {
     // O favicon é /favicon.svg no template (raiz) — no GitHub Pages ele
     // cai no 404; relativo, funciona nos dois endereços.
     .replaceAll('"/favicon.svg"', `"${rel}favicon.svg"`)
-  // Fora da home, o preload do banner do hero é peso morto (a imagem nem
-  // está na página) — e o caminho relativo não valeria na sub-rota.
-  if (route !== '/') page = page.split('\n').filter((l) => !l.includes('rel="preload"')).join('\n')
   // O replace do String não avisa quando não casa: confirmar que o
   // template foi mesmo preenchido, senão o build falha aqui.
   if (!page.includes(`<title>${escapeText(title)}</title>`)) throw new Error(`prerender: ${route} não aplicou o título no template`)
   if (!page.includes(`href="${canonical}"`)) throw new Error(`prerender: ${route} não aplicou o canonical no template`)
-  if (!page.includes('<div id="root">') || page.length <= template.length) throw new Error(`prerender: ${route} não injetou o HTML no #root`)
+  if (!page.includes('<div id="root">') || page.length <= template.length) {
+    console.error(`prerender: diagnóstico ${route}: page ${page.length} bytes, template ${template.length} bytes, html ${html.length} bytes, root presente: ${page.includes('<div id="root">')}`)
+    throw new Error(`prerender: ${route} não injetou o HTML no #root`)
+  }
   const outDir = join(dist, ...route.split('/').filter(Boolean))
   mkdirSync(outDir, { recursive: true })
   writeFileSync(join(outDir, 'index.html'), page)
