@@ -84,6 +84,57 @@ function preloadPages() {
   return preloaded
 }
 
+// O streaming do React entrega o shell primeiro: mesmo com o conteúdo
+// pronto (allReady), o HTML final carrega o fallback "Carregando…" num
+// segmento <!--$--><template id="B:N">…<!--/$--> e o conteúdo real num
+// <div hidden id="S:N"> no fim, trocados por um script $RC no navegador.
+// Para HTML estático de verdade (crawler sem JS, preview do WhatsApp),
+// resolvemos a troca aqui: segmento vira o conteúdo, some o div oculto
+// e somem os scripts do streaming.
+function extractHidden(html: string, id: string): { content: string; start: number; end: number } | null {
+  const open = `<div hidden id="S:${id}">`
+  const start = html.indexOf(open)
+  if (start < 0) return null
+  const contentStart = start + open.length
+  let depth = 1
+  const tagRe = /<div\b[^>]*>|<\/div>/g
+  tagRe.lastIndex = contentStart
+  let m: RegExpExecArray | null
+  while ((m = tagRe.exec(html)) !== null) {
+    if (m[0] === '</div>') {
+      depth -= 1
+      if (depth === 0) return { content: html.slice(contentStart, m.index), start, end: m.index + m[0].length }
+    } else {
+      depth += 1
+    }
+  }
+  return null
+}
+
+function resolveStreamedSuspense(html: string): string {
+  let out = html
+  const segRe = /<!--\$--><template id="B:(\d+)"><\/template>[\s\S]*?<!--\/\$-->/g
+  let guard = 0
+  while (segRe.test(out) && guard < 20) {
+    guard += 1
+    segRe.lastIndex = 0
+    out = out.replace(segRe, (segment, id: string) => {
+      const hidden = extractHidden(out, id)
+      return hidden ? hidden.content : segment
+    })
+    // Remove os divs ocultos já consumidos (um por boundary resolvido).
+    for (const m of out.matchAll(/<div hidden id="S:(\d+)">/g)) {
+      const hidden = extractHidden(out, m[1])
+      if (hidden) out = out.slice(0, hidden.start) + out.slice(hidden.end)
+    }
+    segRe.lastIndex = 0
+  }
+  // Scripts do runtime de streaming ($RC/$RV/$RB) e marcadores restantes.
+  out = out.replace(/<script>[^<]*\$(?:RC|RV|RB|RM)\b[\s\S]*?<\/script>/g, '')
+  out = out.replace(/<!--\$-->/g, '').replace(/<!--\/\$-->/g, '')
+  return out
+}
+
 export async function render(route: string, home: HomeMeta): Promise<RenderedRoute> {
   // O useRoute lê location.pathname na primeira renderização.
   const g = globalThis as unknown as { location?: { pathname: string; hash: string } }
@@ -108,7 +159,7 @@ export async function render(route: string, home: HomeMeta): Promise<RenderedRou
   // allReady só resolve quando todos os Suspense boundaries terminaram;
   // ler o stream antes disso pode devolver só o shell, com o fallback.
   await stream.allReady
-  const html = await new Response(stream).text()
+  const streamed = await new Response(stream).text()
   if (errors.length > 0) throw errors[0]
-  return { ...meta, html }
+  return { ...meta, html: resolveStreamedSuspense(streamed) }
 }
