@@ -113,25 +113,48 @@ function extractHidden(html: string, id: string): { content: string; start: numb
 
 function resolveStreamedSuspense(html: string): string {
   let out = html
-  const segRe = /<!--\$--><template id="B:(\d+)"><\/template>[\s\S]*?<!--\/\$-->/g
+  // Segmento pendente do streaming: <!--$?--><template id="B:N"></template>
+  // seguido do elemento de fallback (sem marcador de fechamento quando o
+  // boundary é filho direto, como no <main> do App).
+  const segStartRe = /<!--\$\?--><template id="B:(\d+)"><\/template>/
   let guard = 0
-  while (segRe.test(out) && guard < 20) {
+  while (guard < 20) {
     guard += 1
-    segRe.lastIndex = 0
-    out = out.replace(segRe, (segment, id: string) => {
-      const hidden = extractHidden(out, id)
-      return hidden ? hidden.content : segment
-    })
-    // Remove os divs ocultos já consumidos (um por boundary resolvido).
-    for (const m of out.matchAll(/<div hidden id="S:(\d+)">/g)) {
-      const hidden = extractHidden(out, m[1])
-      if (hidden) out = out.slice(0, hidden.start) + out.slice(hidden.end)
+    const m = segStartRe.exec(out)
+    if (!m) break
+    const id = m[1]
+    const fallbackStart = m.index + m[0].length
+    const openTag = /^<(\w+)\b[^>]*>/.exec(out.slice(fallbackStart))
+    if (!openTag) break
+    // Fecha o elemento de fallback contando aberturas/fechamentos da tag.
+    const tag = openTag[1]
+    const tagRe = new RegExp(`<${tag}\\b[^>]*>|</${tag}>`, 'g')
+    tagRe.lastIndex = fallbackStart
+    let depth = 0
+    let fallbackEnd = -1
+    let t: RegExpExecArray | null
+    while ((t = tagRe.exec(out)) !== null) {
+      if (t[0] === `</${tag}>`) {
+        depth -= 1
+        if (depth === 0) { fallbackEnd = t.index + t[0].length; break }
+      } else {
+        depth += 1
+      }
     }
-    segRe.lastIndex = 0
+    if (fallbackEnd < 0) break
+    let segmentEnd = fallbackEnd
+    if (out.startsWith('<!--/$-->', segmentEnd)) segmentEnd += '<!--/$-->'.length
+    const hidden = extractHidden(out, id)
+    if (!hidden) break
+    // Substitui o segmento pelo conteúdo real e remove o div oculto.
+    // O div oculto fica depois do segmento no stream, então removê-lo
+    // primeiro não desloca os índices do segmento.
+    out = out.slice(0, hidden.start) + out.slice(hidden.end)
+    out = out.slice(0, m.index) + hidden.content + out.slice(segmentEnd)
   }
   // Scripts do runtime de streaming ($RC/$RV/$RB) e marcadores restantes.
   out = out.replace(/<script>[^<]*\$(?:RC|RV|RB|RM)\b[\s\S]*?<\/script>/g, '')
-  out = out.replace(/<!--\$-->/g, '').replace(/<!--\/\$-->/g, '')
+  out = out.replace(/<!--\$\??-->/g, '').replace(/<!--\/\$-->/g, '')
   return out
 }
 
