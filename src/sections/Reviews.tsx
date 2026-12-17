@@ -5,7 +5,10 @@ import { reviews } from '../data/faq'
 // o valor final, quando a seção entra na tela. Com
 // prefers-reduced-motion, mostra o valor final direto, sem animação.
 function useCountUp(target: number, started: boolean) {
-  const [value, setValue] = useState(0)
+  // Na pré-renderização (Node, sem window) o valor inicial é o final:
+  // sem isso a home pré-renderizada diria "+ de 0 clientes ... em 0
+  // cidades". No navegador nada muda: começa em 0 e anima ao entrar na tela.
+  const [value, setValue] = useState(() => (typeof window === 'undefined' ? target : 0))
   useEffect(() => {
     if (!started) return
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setValue(target); return }
